@@ -1,0 +1,168 @@
+<style>
+#pricing {border:1px solid #b7d6c9;background:white;border-radius:16px;padding:20px;margin:24px 0}
+#pricing .modes {display:flex;background:#edf3ef;padding:4px;border-radius:10px;gap:4px}
+#pricing .modes button {flex:1;background:transparent;border:none;padding:9px 4px}
+#pricing .modes [aria-pressed="true"] {background:var(--deep);color:white}
+#pricing .owner-choice {display:flex;flex-direction:row;justify-content:start;align-items:center;gap:9px;margin-top:15px}
+#pricing .owner-choice input {width:18px;height:18px;accent-color:var(--green);margin:0}
+#pricing .fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(154px,100%),1fr));gap:14px;margin:15px 0}
+#pricing label {font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:5px;justify-content:space-between}
+#pricing input {display:block;width:100%;padding:10px;border-radius:8px;border:1px solid #abbeb7;background:white;font:500 17px "Segoe UI",sans-serif}
+#pricing input[aria-invalid=true] {border:2px solid #a53c1c}
+#pricing summary {font-size:14px;color:var(--green)}
+#pricing .answer {background:#e5f5eb;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px;color:var(--deep);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#pricing .answer.loss {background:#ffecdc;color:#813414}
+#pricing .answer strong {font-size:26px;font-weight:650}
+#pricing dl {margin:10px 0;font-size:15px}
+#pricing dl div {display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+#pricing dd {margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#pricing .subtotal {border-top:1px solid var(--rule);font-weight:650}
+#pricing footer {font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+#pricing footer button {padding:5px 9px;font-size:13px;flex:none}
+#price-error {margin-top:12px;color:#923513}
+@media (max-width:580px) {
+  #pricing {padding:12px;margin:14px 0}
+  #pricing .fields {grid-template-columns:1fr;gap:8px}
+  #pricing label {flex-direction:row;align-items:center}
+  #pricing input {width:41%;text-align:right}
+  #pricing .answer strong {font-size:22px}
+  #pricing .modes button {font-size:13px}
+}
+@media print {
+  #pricing {break-inside:avoid}
+  #pricing footer, #pricing button[aria-pressed="false"] {display:none}
+}
+</style>
+<form id="pricing" autocomplete="off" novalidate>
+  <div class="modes" role="group" aria-label="What do you want to work out?">
+    <button type="button" aria-pressed="true" id="try-price">Try a price</button>
+    <button type="button" aria-pressed="false" id="try-goal">Set a profit goal</button>
+  </div>
+  <label class="owner-choice"><input type="checkbox" id="own-product">FDEM’s own item · no FDEM commission</label>
+  <div class="fields">
+    <label id="selling-field">Selling price (S$)<input name="price" inputmode="decimal" value="40"></label>
+    <label id="goal-field" hidden>Profit I want (S$)<input name="goal" inputmode="decimal" value="14"></label>
+    <label>Item cost (S$)<input name="cost" inputmode="decimal" value="18"></label>
+    <label>Packing &amp; postage (S$)<input name="packing" inputmode="decimal" value="2"></label>
+  </div>
+  <details>
+    <summary id="fee-summary">Change fee estimates</summary>
+    <div class="fields">
+      <label>Estimated Shopee fees (%)<input name="platform" inputmode="decimal" value="10"></label>
+      <label>FDEM commission (%)<input name="rate" inputmode="decimal" value="5"></label>
+      <label>Fixed fees per sale (S$)<input name="fixed" inputmode="decimal" value="0"></label>
+    </div>
+  </details>
+  <div role="status" aria-atomic="true">
+    <p id="price-error" hidden></p>
+    <div id="breakdown">
+      <div class="answer"><span id="result-label"></span><strong id="price-answer"></strong></div>
+      <dl>
+        <div><dt>Selling price</dt><dd id="sale-value"></dd></div>
+        <div><dt>Shopee fees</dt><dd id="platform-value"></dd></div>
+        <div id="commission-row"><dt>FDEM commission</dt><dd id="shop-value"></dd></div>
+        <div id="fixed-row"><dt>Fixed fees</dt><dd id="fixed-value"></dd></div>
+        <div class="subtotal"><dt>Estimated payout</dt><dd id="payout-value"></dd></div>
+        <div><dt>Item cost</dt><dd id="cost-value"></dd></div>
+        <div><dt>Packing &amp; postage</dt><dd id="packing-value"></dd></div>
+        <div class="subtotal"><dt>Estimated profit</dt><dd id="net-value"></dd></div>
+      </dl>
+    </div>
+  </div>
+  <footer>Estimates stay on this page.<button type="button" id="reset-price">Reset example</button></footer>
+</form>
+<script>
+(() => {
+  const form = document.getElementById('pricing');
+  const field = name => form.elements.namedItem(name);
+  const element = id => document.getElementById(id);
+  const value = (id, text) => { element(id).textContent = text; };
+  const money = cents => (cents < 0 ? '−' : '') + 'S$' + (Math.abs(cents) / 100).toFixed(2);
+  const fullRate = 10000;
+  const priceLimit = 99999999;
+  let useGoal = false;
+
+  function showError(message) {
+    element('breakdown').hidden = Boolean(message);
+    element('price-error').hidden = !message;
+    value('price-error', message);
+  }
+
+  function calculate() {
+    const ownProduct = element('own-product').checked;
+    field('rate').closest('label').hidden = ownProduct;
+    element('commission-row').hidden = ownProduct;
+    // Parse amounts into cents and percentages into hundredths of a percent.
+    const data = {rate: 0};
+    let invalid = false;
+    for (const input of form.querySelectorAll('input[inputmode="decimal"]')) {
+      if (input.closest('label').hidden) continue;
+      const text = input.value.trim();
+      const valid = /^(?:\d{1,6}(?:\.\d{0,2})?|\.\d{1,2})$/.test(text);
+      input.setAttribute('aria-invalid', String(!valid));
+      if (!valid) {
+        invalid = true;
+        if (input.closest('details')) input.closest('details').open = true;
+      }
+      data[input.name] = Math.round(Number(text) * 100);
+    }
+    value('fee-summary', 'Change fee estimates');
+    if (invalid) return showError('Fill in each amount from 0 to 999999.99, using up to two decimal places.');
+    const {cost, packing, rate, platform, fixed} = data;
+    const remaining = fullRate - platform - rate;
+    if (remaining <= 0) {
+      form.querySelector('details').open = true;
+      return showError('The two percentages together must be below 100%.');
+    }
+    const extra = fixed ? ' + ' + money(fixed) + ' fixed' : '';
+    const commission = ownProduct ? '' : ' + FDEM ' + rate / 100 + '%';
+    value('fee-summary', 'Fees · Shopee ' + platform / 100 + '%' + commission + extra);
+    const fee = (price, percentage) => Math.round(price * percentage / fullRate);
+    const net = price => price - fee(price, platform) - fee(price, rate) - fixed - cost - packing;
+    let price = data.price;
+    if (useGoal) {
+      const needed = cost + packing + fixed + data.goal;
+      price = Math.max(1, Math.ceil(needed * fullRate / remaining));
+      // Independently rounded fee lines can leave the first estimate one cent short.
+      while (price <= priceLimit && net(price) < data.goal) price++;
+      if (price > priceLimit) return showError('The suggested price exceeds S$999,999.99. Check your fees and profit goal.');
+    }
+    if (price === 0) return showError('Enter a selling price above zero.');
+    const profit = net(price);
+    showError('');
+    element('fixed-row').hidden = fixed === 0;
+    form.querySelector('.answer').classList.toggle('loss', profit < 0);
+    const result = profit < 0 ? 'Estimated loss' : 'Estimated profit';
+    value('result-label', useGoal ? 'Suggested price' : result);
+    value('price-answer', money(useGoal ? price : Math.abs(profit)));
+    value('sale-value', money(price));
+    value('platform-value', money(-fee(price, platform)));
+    value('shop-value', money(-fee(price, rate)));
+    value('fixed-value', money(-fixed));
+    value('payout-value', money(profit + cost + packing));
+    value('cost-value', money(-cost));
+    value('packing-value', money(-packing));
+    value('net-value', money(profit));
+  }
+
+  function setMode(goal) {
+    useGoal = goal;
+    element('try-price').setAttribute('aria-pressed', String(!goal));
+    element('try-goal').setAttribute('aria-pressed', String(goal));
+    element('selling-field').hidden = goal;
+    element('goal-field').hidden = !goal;
+    calculate();
+  }
+
+  element('try-price').addEventListener('click', () => setMode(false));
+  element('try-goal').addEventListener('click', () => setMode(true));
+  form.addEventListener('input', calculate);
+  form.addEventListener('submit', event => event.preventDefault());
+  element('reset-price').addEventListener('click', () => {
+    form.reset();
+    form.querySelector('details').open = false;
+    setMode(false);
+  });
+  calculate();
+})();
+</script>

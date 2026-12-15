@@ -1,0 +1,230 @@
+<style>
+#collection {padding:20px;border-radius:14px;border:1px solid #c8d9d2;background:white;font-size:15px}
+#collection button {min-height:43px}
+#collection .primary {background:var(--deep);color:white}
+#collection .primary:hover {background:var(--green)}
+#collection button:disabled {cursor:default;opacity:.55}
+#collection .trip-heading {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#collection .trip-heading strong {font-size:18px}
+#collection p {margin:4px 0 12px}
+#collection .trip-fields {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+#collection label {font-weight:600;font-size:14px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0}
+#collection input[type=text] {font:inherit;font-size:16px;font-weight:400;border:1px solid #abc1b8;padding:8px 10px;width:100%;border-radius:7px;color:var(--ink)}
+#collection input[aria-invalid=true] {border-color:#9c3a20}
+#collection input[type=checkbox] {accent-color:var(--green);height:19px;width:19px;flex:none;margin:2px 0}
+#collection .choice {background:#f0f5f1;padding:12px;border-radius:8px;flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:10px;cursor:pointer}
+#collection .choice small {display:block;font-weight:400;font-size:14px;color:var(--muted)}
+#collection .summary {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-radius:8px;padding:10px 14px;margin:15px 0 8px;color:var(--deep);background:#e3f6ee}
+#collection .summary strong {font-size:23px}
+#collection .loss {background:#ffefdf;color:#863613}
+#collection #trip-error {color:#91350d}
+#collection summary {font-size:14px;color:var(--green)}
+#collection .trip-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+#collection .trip-reset {color:var(--green);border:none;margin-left:auto}
+#collection .leg {border-top:1px solid var(--rule);margin-top:15px;padding-top:13px}
+#collection .leg h3 {font-size:16px;margin:0}
+#collection .leg .reply {color:var(--green);font-weight:600}
+#collection .leg button {margin:3px 4px 3px 0}
+#collection #trip-next {margin-top:16px;border-radius:8px;background:#ebf3ef;padding:12px}
+@media(max-width:600px) {
+  #collection {padding:13px}
+  #collection .trip-fields {grid-template-columns:1fr;gap:8px}
+  #collection .trip-fields label {flex-direction:row;align-items:center}
+  #collection input[type=text] {width:35%}
+  #collection .trip-actions button {width:100%}
+}
+@media print {#collection button {display:none}}
+</style>
+<section id="collection" aria-label="Collection example">
+  <div class="trip-heading"><strong>#1025 · Two pickup stops</strong><span>Ship by 17 Dec, 3 pm</span></div>
+  <p>Example Shop · 2 blue totes<br>Paper Studio · 1 sketch pad</p>
+  <form id="trip-plan" autocomplete="off">
+    <label class="choice">
+      <input id="group-orders" type="checkbox">
+      <span>Add order #1026 to this trip
+      <small>Pick up a pencil case at Example Shop and add your own mug. Ship by 17 Dec, 4 pm.</small></span>
+    </label>
+    <div class="trip-fields">
+      <label>#1025 commission (S$)<input name="cut" inputmode="decimal" type="text" value="5"></label>
+      <label>Petrol and parking (S$)<input name="travel" inputmode="decimal" type="text" value="6"></label>
+      <label>Packing per parcel (S$)<input name="packing" inputmode="decimal" type="text" value="1"></label>
+      <label hidden>#1026 commission (S$)<input name="extraCut" inputmode="decimal" type="text" value="2"></label>
+      <label hidden>Mug profit before packing (S$)<input name="margin" inputmode="decimal" type="text" value="2"></label>
+    </div>
+    <details>
+      <summary>Optional collection fees</summary>
+      <p>Enter the amount agreed for each stop. Leave it at zero to cover the cost yourself.</p>
+      <div class="trip-fields">
+        <label>Example Shop (S$)<input name="exampleFee" inputmode="decimal" type="text" value="0"></label>
+        <label>Paper Studio (S$)<input name="paperFee" inputmode="decimal" type="text" value="0"></label>
+      </div>
+    </details>
+    <p id="trip-error" role="alert" hidden>Check the highlighted amounts. Use up to two decimal places.</p>
+    <div id="trip-result" role="status">
+      <div class="summary"><span id="trip-caption"></span><strong id="trip-net"></strong></div>
+      <p id="trip-breakdown"></p>
+      <p id="trip-tip"></p>
+    </div>
+    <div class="trip-actions">
+      <button class="primary" id="collect" type="button">I’ll collect</button>
+      <button id="check-split" type="button">Check separate shipping</button>
+      <button class="trip-reset" type="reset">Reset example</button>
+    </div>
+    <div id="split-review" class="leg" hidden>
+      <p>Each sender needs a separate parcel and its own confirmed label. Check this in Shopee before choosing separate shipping.</p>
+      <label class="choice"><input id="split-allowed" type="checkbox">Try the example with separate labels confirmed for #1025</label>
+      <div class="trip-actions"><button type="button" id="split-ship" disabled>Use separate parcels</button></div>
+    </div>
+  </form>
+  <div id="trip-preview" hidden>
+    <strong id="trip-instructions"></strong>
+    <div id="trip-stops"></div>
+    <p id="trip-next" role="status"></p>
+    <button type="button" id="back-to-trip">Back to estimate</button>
+  </div>
+</section>
+<script>
+(() => {
+  const find = selector => document.querySelector('#collection ' + selector);
+  const form = find('#trip-plan');
+  const group = find('#group-orders');
+  const splitAllowed = find('#split-allowed');
+  const money = cents => (cents < 0 ? '−' : '') + 'S$' + (Math.abs(cents) / 100).toFixed(2);
+
+  function estimate() {
+    const grouped = group.checked;
+    form.elements.extraCut.closest('label').hidden = !grouped;
+    form.elements.margin.closest('label').hidden = !grouped;
+    find('#check-split').hidden = grouped;
+    if (grouped) {
+      find('#split-review').hidden = true;
+      splitAllowed.checked = false;
+    }
+    const amounts = {extraCut:0, margin:0};
+    let valid = true;
+    for (const input of form.querySelectorAll('input[type=text]')) {
+      if (input.closest('label').hidden) continue;
+      const text = input.value.trim();
+      const format = input.name === 'margin' ? /^-?\d{1,6}(\.\d{0,2})?$/ : /^\d{1,6}(\.\d{0,2})?$/;
+      const accepted = format.test(text);
+      input.setAttribute('aria-invalid', String(!accepted));
+      if (!accepted) {
+        valid = false;
+        if (input.closest('details')) input.closest('details').open = true;
+      }
+      amounts[input.name] = Math.round(Number(text) * 100);
+    }
+    find('#trip-error').hidden = valid;
+    find('#trip-result').hidden = !valid;
+    find('#collect').disabled = !valid;
+    find('#split-ship').disabled = !splitAllowed.checked || grouped;
+    if (!valid) return;
+    const earnings = amounts.cut + amounts.extraCut + amounts.margin;
+    const fees = amounts.exampleFee + amounts.paperFee;
+    const packing = amounts.packing * (grouped ? 2 : 1);
+    const net = earnings + fees - amounts.travel - packing;
+    find('#trip-caption').textContent = net < 0 ? 'Estimated trip loss' : 'Estimated trip profit';
+    find('#trip-net').textContent = money(Math.abs(net));
+    find('.summary').classList.toggle('loss', net < 0);
+    find('#trip-breakdown').textContent = money(earnings) + ' earnings + ' + money(fees) +
+      ' fees − ' + money(amounts.travel) + ' travel − ' + money(packing) + ' packing';
+    const parcels = grouped ? '2 orders · 2 stops · 2 parcels' : '1 order · 2 stops · 1 parcel';
+    const guidance = net < 0 ? 'You need ' + money(-net) + ' more to break even.' : 'Check both stops can be ready in time.';
+    find('#trip-tip').textContent = parcels + '. ' + guidance;
+  }
+
+  function preview(collecting) {
+    const grouped = group.checked;
+    const stops = find('#trip-stops');
+    const next = find('#trip-next');
+    form.hidden = true;
+    find('#trip-preview').hidden = false;
+    find('#trip-instructions').textContent = collecting
+      ? 'Pickup preview · 16 Dec · Singapore time'
+      : 'Separate shipping preview · #1025';
+    stops.replaceChildren();
+    const partners = [
+      {name:'Example Shop', time:'2 pm', items:'#1025 · 2 blue totes' + (grouped ? ' / #1026 · 1 pencil case' : '')},
+      {name:'Paper Studio', time:'3 pm', items:'#1025 · 1 sketch pad'}
+    ];
+    function updateNext() {
+      if (partners.some(partner => partner.help)) {
+        next.textContent = 'Contact the partner who needs help and check the deadline before continuing.';
+      } else if (partners.every(partner => partner.collected)) {
+        next.textContent = grouped
+          ? 'Pack #1025 with both shops’ items. Pack #1026 separately with the pencil case and your mug. Print one matching label per order.'
+          : 'Pack the totes and sketch pad together for #1025. Print the matching label and check the courier deadline.';
+      } else {
+        next.textContent = 'Check each item at pickup. The earliest courier deadline is 17 Dec at 3 pm.';
+      }
+    }
+    for (const partner of partners) {
+      const leg = document.createElement('div');
+      leg.className = 'leg';
+      const title = document.createElement('h3');
+      title.textContent = partner.name;
+      const instructions = document.createElement('p');
+      instructions.textContent = partner.items + (collecting
+        ? '. Prepare for FDEM collection at ' + partner.time + '. FDEM will print the shipping label.'
+        : '. Download your assigned label and hand your parcel to the courier by 17 Dec, 3 pm.');
+      leg.append(title, instructions);
+      stops.append(leg);
+      if (!collecting) continue;
+      const reply = document.createElement('div');
+      reply.className = 'reply';
+      const ready = document.createElement('button');
+      ready.textContent = 'Ready for collection';
+      const help = document.createElement('button');
+      help.textContent = 'Report a problem';
+      leg.append(reply, ready, help);
+      ready.addEventListener('click', () => {
+        partner.help = false;
+        if (partner.ready) {
+          partner.collected = true;
+          reply.textContent = 'Collected by FDEM';
+          ready.hidden = true;
+          help.hidden = true;
+        } else {
+          partner.ready = true;
+          reply.textContent = 'Partner is ready';
+          ready.textContent = 'Mark collected';
+        }
+        updateNext();
+      });
+      help.addEventListener('click', () => {
+        partner.help = true;
+        partner.ready = false;
+        reply.textContent = 'Partner needs help';
+        ready.textContent = 'Ready for collection';
+        updateNext();
+      });
+    }
+    if (collecting) updateNext();
+    else next.textContent = 'Each shop ships its own parcel. Track both handovers separately.';
+    find('#trip-instructions').tabIndex = -1;
+    find('#trip-instructions').focus();
+  }
+
+  form.addEventListener('input', estimate);
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('reset', () => {
+    find('#split-review').hidden = true;
+    find('details').open = false;
+    requestAnimationFrame(estimate);
+  });
+  find('#check-split').addEventListener('click', () => {
+    find('#split-review').hidden = false;
+    splitAllowed.focus();
+  });
+  find('#split-ship').addEventListener('click', () => {
+    if (splitAllowed.checked && !group.checked) preview(false);
+  });
+  find('#collect').addEventListener('click', () => preview(true));
+  find('#back-to-trip').addEventListener('click', () => {
+    form.hidden = false;
+    find('#trip-preview').hidden = true;
+    find('#collect').focus();
+  });
+  estimate();
+})();
+</script>

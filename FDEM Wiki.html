@@ -1,0 +1,2363 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDEM Business wiki</title>
+<style>
+:root {
+  --ink:#1b3533;
+  --deep:#103d39;
+  --green:#086c5b;
+  --muted:#506560;
+  --rule:#dce4de;
+  --paper:#fcfcf9;
+  --side:278px;
+  color-scheme: light;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+button,input {font:inherit;color:inherit}
+button {cursor:pointer}
+a {color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover {color:#90401f}
+a[download] {display:inline-block;padding:10px 16px;border-radius:9px;background:var(--deep);color:white;font-weight:650;text-decoration:none}
+a[download]:hover {background:var(--green)}
+:focus-visible {outline:3px solid #d98945;outline-offset:3px}
+aside {
+  position:fixed;inset:0 auto 0 0;width:var(--side);padding:25px 18px 32px;
+  overflow:auto;background:var(--deep);color:#f8fbf9;z-index:2
+}
+.brand {display:flex;align-items:center;gap:12px;padding:2px 10px 22px;color:white;text-decoration:none;font-weight:650;font-size:19px}
+.brand:hover {color:white}
+.book {display:flex;gap:3px;transform:rotate(-6deg)}
+.book:before,.book:after {content:"";height:24px;width:12px;border-radius:3px 3px 1px 1px;background:#ffbe86;transform:skewY(10deg)}
+.book:after {background:#ffdcaf;transform:skewY(-10deg)}
+nav h2 {font:650 11px/1.3 "Segoe UI",sans-serif;color:#9dc9bc;letter-spacing:1.6px;text-transform:uppercase;margin:22px 12px 8px}
+nav a {display:block;color:#eef6f2;border-radius:7px;padding:7px 12px;font-size:14px;line-height:1.5;text-decoration:none}
+nav a:hover {background:#20514a;color:white}
+nav a[aria-current] {background:#d9f0e5;color:#113e35;font-weight:650}
+summary {cursor:pointer;font-weight:600}
+nav summary {margin:18px 12px 8px;color:#b2dbcf;font-size:14px}
+#index summary {color:var(--muted);margin:30px 0 14px}
+.frame {margin-left:var(--side)}
+header {
+  display:flex;align-items:center;gap:14px;padding:16px clamp(24px,5vw,90px);
+  border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:1
+}
+.search {display:flex;align-items:center;gap:10px;width:min(100%,480px);background:white;border:1px solid #becdc7;padding:8px 14px;border-radius:9px}
+.search:focus-within {border-color:var(--green);box-shadow:0 0 0 2px #c8e6db}
+.lens {display:block;width:14px;height:14px;border:2px solid var(--muted);border-radius:100%;position:relative;flex:none}
+.lens:after {content:"";position:absolute;background:var(--muted);width:7px;height:2px;transform:rotate(45deg);right:-6px;bottom:-3px}
+.search input {border:0;background:transparent;outline:none;min-width:0;width:100%;font-size:16px}
+button {padding:7px 13px;border-radius:8px;background:white;border:1px solid #becdc7;font-size:14px;font-weight:600}
+button:hover {background:#e8f5ed}
+#print {margin-left:auto;white-space:nowrap}
+#menu {display:none}
+main {max-width:1000px;padding:38px clamp(24px,5vw,90px) 90px;margin:0 auto;overflow-wrap:anywhere}
+#group {font-size:13px;font-weight:650;color:var(--green);letter-spacing:.5px;margin-bottom:8px}
+h1,h2 {text-wrap:balance}
+h1 {font:normal clamp(36px,4.2vw,54px)/1.12 Georgia,serif;letter-spacing:-1.5px;color:var(--deep);margin:0 0 18px}
+h2 {margin:34px 0 12px;font-size:22px;line-height:1.3;letter-spacing:-.5px}
+p {margin:0 0 16px}
+h1+p {font-size:18px;color:var(--muted)}
+ol,ul {padding-left:24px}
+li {margin:10px 0;padding-left:4px}
+li::marker {color:var(--green);font-weight:700}
+blockquote {margin:22px 0;padding:17px 20px;background:#fff3df;border-left:4px solid #db924c;border-radius:0 9px 9px 0;color:#634021}
+blockquote p {margin:0}
+code {font-size:.9em;background:#e9efea;padding:2px 4px;border-radius:3px}
+.scroll {overflow:auto;margin:14px 0 22px;border-radius:10px;border:1px solid var(--rule);background:white}
+table {width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.5;overflow-wrap:normal}
+td,th {padding:11px 15px;text-align:left;vertical-align:top}
+td {border-top:1px solid var(--rule)}
+th {background:#e6f1eb;color:#174e43;font-weight:650}
+td[style*="right"] {white-space:nowrap}
+#index ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+#index li {position:relative;font-size:15px;line-height:1.5;color:var(--muted);background:white;border:1px solid var(--rule);margin:0;padding:16px 18px;border-radius:10px}
+#index li a {display:flex;justify-content:space-between;gap:6px;text-decoration:none;font-weight:650;font-size:17px;line-height:1.35;margin-bottom:6px}
+#index li a:after {content:"→"}
+#index li a:before {content:"";position:absolute;inset:0}
+#index li:hover {border-color:#78ab99;background:#f4faf6}
+#matches a {display:block;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:650;font-size:18px}
+#matches span {display:block;font-size:15px;color:var(--muted);font-weight:400}
+mark {background:#ffdea9;color:inherit}
+@media (max-width:1000px) {
+  :root {--side:236px}
+  aside {padding:18px 10px}
+  main,header {padding-inline:28px}
+}
+@media (max-width:800px) {
+  .frame {margin:0}
+  aside {display:none;top:68px;width:100%;padding:10px 22px 30px}
+  aside.open {display:block}
+  .brand {display:none}
+  nav a {font-size:16px}
+  #menu {display:block}
+  header {padding:12px 16px;gap:9px}
+  main {padding:26px 20px 70px}
+  .search {padding:7px 11px;width:100%}
+  #index ul {grid-template-columns:1fr}
+  td,th {padding:10px}
+}
+@media (max-width:470px) {
+  #print {display:none}
+  table {font-size:14px}
+  td,th {padding:8px}
+}
+@media print {
+  aside,header,#group {display:none!important}
+  body {background:white;color:black;font-size:11pt}
+  .frame {margin:0}
+  main {padding:0}
+  h1 {font-size:26pt}
+  h2 {break-after:avoid}
+  tr,blockquote {break-inside:avoid}
+  .scroll {overflow:visible}
+}
+</style>
+</head>
+<body>
+<aside id="sidebar">
+  <a class="brand" href="#index"><span class="book" aria-hidden="true"></span>FDEM Business</a>
+  <nav aria-label="Wiki pages"><a href="#index">Overview</a>
+<h2>Product tools</h2>
+<a href="#partner-price">Price my item</a>
+<a href="#owner-products">My products</a>
+<a href="#partner-product">Add a product</a>
+<a href="#partner-ship">Orders to ship</a>
+<h2>For the shop owner</h2>
+<a href="#owner-collection">Plan a collection</a>
+<a href="#owner-orders">Manage partner orders</a>
+<a href="#owner-start">Start with two sales</a>
+<a href="#owner-income">Check Shopee income</a>
+<a href="#owner-partners">Pay a partner</a>
+<a href="#owner-profit">Work out your profit</a>
+<a href="#owner-help">Fix a difference</a>
+<h2>Project notes</h2>
+<a href="#project-decisions">What we agreed</a>
+<a href="#sources">Sources and evidence</a>
+<a href="#technical-bot">Telegram bot design</a>
+<a href="#technical-design">System design</a>
+<a href="#technical-money">Money rules</a>
+<a href="#technical-imports">Imports and sync</a>
+<a href="#technical-checks">Verification cases</a>
+<a href="#maintain">Using AI with this wiki</a>
+<a href="#log">Change history</a></nav>
+</aside>
+<div class="frame">
+  <header>
+    <button id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <label class="search"><span class="lens" aria-hidden="true"></span>
+      <input type="search" aria-label="Search the wiki" placeholder="Search the wiki" autocomplete="off">
+    </label>
+    <button id="print">Print page</button>
+  </header>
+  <main>
+    <div id="group"></div>
+    <section id="results" hidden>
+      <h1>Search results</h1>
+      <p role="status" id="count"></p>
+      <div id="matches"></div>
+    </section>
+    <article id="index" data-group="Home">
+<h1>FDEM Business guide</h1>
+<p>Choose what you want to do. All prices are in Singapore dollars.</p>
+<p>Try the calculator, edit sample products or plan a collection. Telegram alerts and Shopee publishing are planned.</p>
+<h2>Product tools</h2>
+<ul>
+<li><a href="#partner-price">Price my item</a> — See what you could earn on one sale.</li>
+<li><a href="#owner-products">My products</a> — Edit prices and stock or try Holiday Mode.</li>
+<li><a href="#partner-product">Add a product</a> — Prepare photos and parcel details.</li>
+<li><a href="#partner-ship">Orders to ship</a> — Download and print a practice shipping label.</li>
+</ul>
+<h2>For the shop owner</h2>
+<ul>
+<li><a href="#owner-collection">Plan a collection</a> — Check pickup costs and group orders into one trip.</li>
+<li><a href="#owner-orders">Manage partner orders</a> — Approve products and follow up on orders.</li>
+<li><a href="#owner-start">Start with two sales</a> — Practise with a mug and a tote.</li>
+<li><a href="#owner-income">Check Shopee income</a> — Find payments Shopee released.</li>
+<li><a href="#owner-partners">Pay a partner</a> — Check fees, vouchers and payments.</li>
+<li><a href="#owner-profit">Work out your profit</a> — Count costs and expenses once.</li>
+<li><a href="#owner-help">Fix a difference</a> — Check missing sales or unexpected totals.</li>
+</ul>
+<h2>Project notes</h2>
+<ul>
+<li>
+<p><a href="#project-decisions">What we agreed</a> — Review decisions and open questions.</p>
+</li>
+<li>
+<p><a href="#sources">Sources and evidence</a> — Check Telegram and Shopee guidance.</p>
+</li>
+<li>
+<p><a href="#technical-bot">Telegram bot design</a> — Connect a partner, take submissions and route alerts.</p>
+</li>
+<li>
+<p><a href="#technical-design">System design</a> — Follow a sale through the proposed system and data model.</p>
+</li>
+<li>
+<p><a href="#technical-money">Money rules</a> — Calculate earnings, liabilities and statement balances.</p>
+</li>
+<li>
+<p><a href="#technical-imports">Imports and sync</a> — Reconcile files with automatic updates and recover safely.</p>
+</li>
+<li>
+<p><a href="#technical-checks">Verification cases</a> — Check expected results before releasing a feature.</p>
+</li>
+<li>
+<p><a href="#maintain">Using AI with this wiki</a> — Ask questions, incorporate new information and rebuild the reader.</p>
+</li>
+<li>
+<p><a href="#log">Change history</a> — Review updates and their sources.</p>
+</li>
+</ul>
+</article>
+<article id="partner-price" data-group="Product tools" hidden>
+<h1>Price my item</h1>
+<p>Try a price or enter the profit you want on one item.</p>
+<p>If you own the FDEM shop and sell your own product, tick <strong>FDEM’s own item</strong>. Tap <strong>Fees</strong> to change the example rates. This estimate assumes a sale without discounts.</p>
+<style>
+#pricing {border:1px solid #b7d6c9;background:white;border-radius:16px;padding:20px;margin:24px 0}
+#pricing .modes {display:flex;background:#edf3ef;padding:4px;border-radius:10px;gap:4px}
+#pricing .modes button {flex:1;background:transparent;border:none;padding:9px 4px}
+#pricing .modes [aria-pressed="true"] {background:var(--deep);color:white}
+#pricing .owner-choice {display:flex;flex-direction:row;justify-content:start;align-items:center;gap:9px;margin-top:15px}
+#pricing .owner-choice input {width:18px;height:18px;accent-color:var(--green);margin:0}
+#pricing .fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(154px,100%),1fr));gap:14px;margin:15px 0}
+#pricing label {font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:5px;justify-content:space-between}
+#pricing input {display:block;width:100%;padding:10px;border-radius:8px;border:1px solid #abbeb7;background:white;font:500 17px "Segoe UI",sans-serif}
+#pricing input[aria-invalid=true] {border:2px solid #a53c1c}
+#pricing summary {font-size:14px;color:var(--green)}
+#pricing .answer {background:#e5f5eb;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px;color:var(--deep);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#pricing .answer.loss {background:#ffecdc;color:#813414}
+#pricing .answer strong {font-size:26px;font-weight:650}
+#pricing dl {margin:10px 0;font-size:15px}
+#pricing dl div {display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+#pricing dd {margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#pricing .subtotal {border-top:1px solid var(--rule);font-weight:650}
+#pricing footer {font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+#pricing footer button {padding:5px 9px;font-size:13px;flex:none}
+#price-error {margin-top:12px;color:#923513}
+@media (max-width:580px) {
+  #pricing {padding:12px;margin:14px 0}
+  #pricing .fields {grid-template-columns:1fr;gap:8px}
+  #pricing label {flex-direction:row;align-items:center}
+  #pricing input {width:41%;text-align:right}
+  #pricing .answer strong {font-size:22px}
+  #pricing .modes button {font-size:13px}
+}
+@media print {
+  #pricing {break-inside:avoid}
+  #pricing footer, #pricing button[aria-pressed="false"] {display:none}
+}
+</style>
+<form id="pricing" autocomplete="off" novalidate>
+  <div class="modes" role="group" aria-label="What do you want to work out?">
+    <button type="button" aria-pressed="true" id="try-price">Try a price</button>
+    <button type="button" aria-pressed="false" id="try-goal">Set a profit goal</button>
+  </div>
+  <label class="owner-choice"><input type="checkbox" id="own-product">FDEM’s own item · no FDEM commission</label>
+  <div class="fields">
+    <label id="selling-field">Selling price (S$)<input name="price" inputmode="decimal" value="40"></label>
+    <label id="goal-field" hidden>Profit I want (S$)<input name="goal" inputmode="decimal" value="14"></label>
+    <label>Item cost (S$)<input name="cost" inputmode="decimal" value="18"></label>
+    <label>Packing &amp; postage (S$)<input name="packing" inputmode="decimal" value="2"></label>
+  </div>
+  <details>
+    <summary id="fee-summary">Change fee estimates</summary>
+    <div class="fields">
+      <label>Estimated Shopee fees (%)<input name="platform" inputmode="decimal" value="10"></label>
+      <label>FDEM commission (%)<input name="rate" inputmode="decimal" value="5"></label>
+      <label>Fixed fees per sale (S$)<input name="fixed" inputmode="decimal" value="0"></label>
+    </div>
+  </details>
+  <div role="status" aria-atomic="true">
+    <p id="price-error" hidden></p>
+    <div id="breakdown">
+      <div class="answer"><span id="result-label"></span><strong id="price-answer"></strong></div>
+      <dl>
+        <div><dt>Selling price</dt><dd id="sale-value"></dd></div>
+        <div><dt>Shopee fees</dt><dd id="platform-value"></dd></div>
+        <div id="commission-row"><dt>FDEM commission</dt><dd id="shop-value"></dd></div>
+        <div id="fixed-row"><dt>Fixed fees</dt><dd id="fixed-value"></dd></div>
+        <div class="subtotal"><dt>Estimated payout</dt><dd id="payout-value"></dd></div>
+        <div><dt>Item cost</dt><dd id="cost-value"></dd></div>
+        <div><dt>Packing &amp; postage</dt><dd id="packing-value"></dd></div>
+        <div class="subtotal"><dt>Estimated profit</dt><dd id="net-value"></dd></div>
+      </dl>
+    </div>
+  </div>
+  <footer>Estimates stay on this page.<button type="button" id="reset-price">Reset example</button></footer>
+</form>
+<script>
+(() => {
+  const form = document.getElementById('pricing');
+  const field = name => form.elements.namedItem(name);
+  const element = id => document.getElementById(id);
+  const value = (id, text) => { element(id).textContent = text; };
+  const money = cents => (cents < 0 ? '−' : '') + 'S$' + (Math.abs(cents) / 100).toFixed(2);
+  const fullRate = 10000;
+  const priceLimit = 99999999;
+  let useGoal = false;
+
+  function showError(message) {
+    element('breakdown').hidden = Boolean(message);
+    element('price-error').hidden = !message;
+    value('price-error', message);
+  }
+
+  function calculate() {
+    const ownProduct = element('own-product').checked;
+    field('rate').closest('label').hidden = ownProduct;
+    element('commission-row').hidden = ownProduct;
+    // Parse amounts into cents and percentages into hundredths of a percent.
+    const data = {rate: 0};
+    let invalid = false;
+    for (const input of form.querySelectorAll('input[inputmode="decimal"]')) {
+      if (input.closest('label').hidden) continue;
+      const text = input.value.trim();
+      const valid = /^(?:\d{1,6}(?:\.\d{0,2})?|\.\d{1,2})$/.test(text);
+      input.setAttribute('aria-invalid', String(!valid));
+      if (!valid) {
+        invalid = true;
+        if (input.closest('details')) input.closest('details').open = true;
+      }
+      data[input.name] = Math.round(Number(text) * 100);
+    }
+    value('fee-summary', 'Change fee estimates');
+    if (invalid) return showError('Fill in each amount from 0 to 999999.99, using up to two decimal places.');
+    const {cost, packing, rate, platform, fixed} = data;
+    const remaining = fullRate - platform - rate;
+    if (remaining <= 0) {
+      form.querySelector('details').open = true;
+      return showError('The two percentages together must be below 100%.');
+    }
+    const extra = fixed ? ' + ' + money(fixed) + ' fixed' : '';
+    const commission = ownProduct ? '' : ' + FDEM ' + rate / 100 + '%';
+    value('fee-summary', 'Fees · Shopee ' + platform / 100 + '%' + commission + extra);
+    const fee = (price, percentage) => Math.round(price * percentage / fullRate);
+    const net = price => price - fee(price, platform) - fee(price, rate) - fixed - cost - packing;
+    let price = data.price;
+    if (useGoal) {
+      const needed = cost + packing + fixed + data.goal;
+      price = Math.max(1, Math.ceil(needed * fullRate / remaining));
+      // Independently rounded fee lines can leave the first estimate one cent short.
+      while (price <= priceLimit && net(price) < data.goal) price++;
+      if (price > priceLimit) return showError('The suggested price exceeds S$999,999.99. Check your fees and profit goal.');
+    }
+    if (price === 0) return showError('Enter a selling price above zero.');
+    const profit = net(price);
+    showError('');
+    element('fixed-row').hidden = fixed === 0;
+    form.querySelector('.answer').classList.toggle('loss', profit < 0);
+    const result = profit < 0 ? 'Estimated loss' : 'Estimated profit';
+    value('result-label', useGoal ? 'Suggested price' : result);
+    value('price-answer', money(useGoal ? price : Math.abs(profit)));
+    value('sale-value', money(price));
+    value('platform-value', money(-fee(price, platform)));
+    value('shop-value', money(-fee(price, rate)));
+    value('fixed-value', money(-fixed));
+    value('payout-value', money(profit + cost + packing));
+    value('cost-value', money(-cost));
+    value('packing-value', money(-packing));
+    value('net-value', money(profit));
+  }
+
+  function setMode(goal) {
+    useGoal = goal;
+    element('try-price').setAttribute('aria-pressed', String(!goal));
+    element('try-goal').setAttribute('aria-pressed', String(goal));
+    element('selling-field').hidden = goal;
+    element('goal-field').hidden = !goal;
+    calculate();
+  }
+
+  element('try-price').addEventListener('click', () => setMode(false));
+  element('try-goal').addEventListener('click', () => setMode(true));
+  form.addEventListener('input', calculate);
+  form.addEventListener('submit', event => event.preventDefault());
+  element('reset-price').addEventListener('click', () => {
+    form.reset();
+    form.querySelector('details').open = false;
+    setMode(false);
+  });
+  calculate();
+})();
+</script>
+<h2>Example with a S$40 tote</h2>
+<p>A customer pays S$40. In this example, S$4 goes to Shopee and S$2 goes to FDEM. Your payout is <strong>S$34</strong>.</p>
+<p>You spent S$18 on the item and S$2 on packing and postage. That leaves <strong>S$14 profit</strong>. Include only the postage you pay yourself.</p>
+<p>For an FDEM-owned tote, the shop keeps the full S$36 after the Shopee fee. With the same costs, the shop earns <strong>S$16 profit</strong>.</p>
+<p>When the price looks right, <a href="#partner-product">prepare your product photos</a> or <a href="#owner-products">edit a sample product</a>.</p>
+</article>
+<article id="owner-products" data-group="Product tools" hidden>
+<h1>My products</h1>
+<p>Try Holiday Mode or edit a sample item. Refresh to reset. This preview uses fictional shops and orders.</p>
+<style>
+#catalogue {margin:24px 0}
+#catalogue button {min-height:42px}
+#catalogue .tabs {display:flex;gap:4px;background:#eaf1ec;padding:4px;border-radius:10px}
+#catalogue .tabs button {flex:1;border:0;background:transparent}
+#catalogue .tabs [aria-pressed=true],#catalogue .primary {background:var(--deep);color:white}
+#catalogue .shop-picker {display:flex;align-items:center;gap:10px;margin:14px 0}
+#catalogue select {flex:1;min-width:0;padding:8px;border:1px solid #afc3b8;border-radius:8px;background:white;font:inherit;color:inherit}
+#catalogue .holiday {display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0;padding:14px;border-radius:12px;background:#eaf3ed}
+#catalogue .holiday.active {background:#fff1dc;color:#713e14}
+#catalogue .holiday p {font-size:14px;margin:0}
+#catalogue .holiday-step {flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#catalogue .holiday-step label {flex:1;min-width:155px;margin:0}
+#catalogue .holiday-step p {flex-basis:100%;font-size:15px}
+#catalogue .holiday-step input {min-height:42px}
+#catalogue .holiday #holiday-alert {flex-basis:100%;border-top:1px solid #ecd3aa;padding-top:8px}
+#catalogue .paused {color:#914511;font-weight:600}
+#catalogue .toolbar {display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0}
+#catalogue input, #catalogue textarea {background:white;border:1px solid #afc3b8;padding:9px 10px;border-radius:8px;width:100%;min-width:0;font:16px "Segoe UI",sans-serif;color:inherit}
+#catalogue .toolbar button {white-space:nowrap}
+#catalogue .row {display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:14px;padding:15px;background:white;border:1px solid var(--rule);border-radius:12px;margin:10px 0}
+#catalogue .photo {display:grid;place-items:center;width:62px;height:66px;background:#eef2ec;border-radius:10px;font-size:30px}
+#catalogue img {width:100%;height:100%;object-fit:cover;border-radius:inherit;min-height:0}
+#catalogue .identity {font-size:14px;color:var(--muted)}
+#catalogue .item-title {font-weight:650;font-size:17px}
+#catalogue .product-info {display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:14px}
+#catalogue .stock {color:#12684d}
+#catalogue .empty {color:#a44415}
+#catalogue .item-actions {display:flex;gap:8px;align-items:center}
+#catalogue .stop-selling {color:#893918;border-color:#e5bfab;background:#fff8f4}
+#catalogue .order-due {display:block;margin-top:4px;font-size:14px;font-weight:600;color:#82350f}
+#catalogue footer {display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+#catalogue footer button {background:transparent;padding:0;color:var(--green);border:none;text-decoration:underline}
+#catalogue dialog {width:min(480px,94vw);max-height:90dvh;color:var(--ink);padding:22px;border:1px solid var(--rule);border-radius:14px;overflow:auto}
+#catalogue dialog::backdrop {background:#062f2a85}
+#catalogue h2 {margin:0 0 15px}
+#catalogue label {display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0;margin:10px 0}
+#catalogue .pair {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#catalogue .pair label {margin:0}
+#catalogue .controls {display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+#catalogue details {margin-top:12px;font-size:15px}
+#catalogue small {display:block;color:var(--muted);margin:12px 0}
+#catalogue [role=status] {font-size:14px;color:var(--green)}
+#catalogue [role=alert] {color:#983800;font-size:14px}
+@media(max-width:550px) {
+  #catalogue .row {grid-template-columns:42px 1fr auto;gap:9px;padding:12px}
+  #catalogue .item-actions {grid-column:1/-1}
+  #catalogue .item-actions button {flex:1}
+  #catalogue .holiday button {width:100%}
+  #catalogue .item-details {grid-column:2/-1}
+  #catalogue .photo {height:48px;width:42px;font-size:23px}
+  #catalogue button {padding-inline:10px}
+  #catalogue .item-title {font-size:16px}
+  #catalogue .product-info {gap:2px 8px}
+}
+@media print {
+  #catalogue button,#catalogue .toolbar {display:none}
+  #catalogue .row {break-inside:avoid}
+}
+</style>
+<section id="catalogue" aria-label="Sample product list">
+  <div class="tabs" role="group" aria-label="Product owner">
+    <button id="my-items" aria-pressed="true">My items</button>
+    <button id="partner-items" aria-pressed="false">Partner items</button>
+  </div>
+  <label class="shop-picker" hidden>Partner <select id="shop-select"></select></label>
+  <div class="holiday">
+    <div>
+      <strong id="holiday-title"></strong>
+      <p id="holiday-help"></p>
+    </div>
+    <button id="holiday-toggle" class="primary" aria-describedby="holiday-title holiday-help">Start Holiday Mode</button>
+    <form id="schedule-return" class="holiday-step" hidden>
+      <label><span id="date-label">Return date (Singapore)</span>
+        <input type="date" id="return-date" required max="9999-12-31">
+      </label>
+      <button class="primary" type="submit">Set reminder</button>
+      <button id="cancel-date" type="button" hidden>Cancel</button>
+    </form>
+    <div id="return-scheduled" class="holiday-step" hidden>
+      <p id="schedule-summary" role="status"></p>
+      <button id="preview-reminder" class="primary">Preview reminder</button>
+      <button id="change-date">Change date</button>
+    </div>
+    <div id="return-reminder" class="holiday-step" hidden>
+      <p id="return-question" role="status"></p>
+      <button id="resume-sales" class="primary">Resume Sales</button>
+      <button id="extend-holiday">Extend Holiday</button>
+    </div>
+    <p id="holiday-alert" role="status" hidden></p>
+  </div>
+  <div class="toolbar">
+    <input type="search" id="find-item" placeholder="Find a product" aria-label="Find a product">
+    <button class="primary" id="new-item">+ Add item</button>
+  </div>
+  <div role="status" id="item-message"></div>
+  <div id="item-rows"></div>
+  <footer><span id="item-count"></span><button id="reset-items">Reset examples</button></footer>
+  <dialog aria-labelledby="product-heading">
+    <form id="edit-item" autocomplete="off">
+      <h2 id="product-heading">Edit item</h2>
+      <label>Product name and colour<input name="title" required maxlength="80" pattern=".*\S.*"></label>
+      <div class="pair">
+        <label>Price (S$)<input name="price" type="number" inputmode="decimal" min="0.01" max="999999.99" step="0.01" required></label>
+        <label>Stock<input name="stock" type="number" inputmode="numeric" min="0" max="999999" step="1" required></label>
+      </div>
+      <label>Photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <div role="alert" id="photo-error"></div>
+      <details>
+        <summary>Description and packing details</summary>
+        <label>Description<textarea rows="2" name="description" maxlength="1000"></textarea></label>
+        <div class="pair">
+          <label>Weight (g)<input name="weight" type="number" min="1" max="999999" inputmode="numeric"></label>
+          <label>Days to pack<input name="days" type="number" min="0" max="365" inputmode="numeric"></label>
+        </div>
+        <label>Parcel size in cm<input name="size" maxlength="50" placeholder="Length × width × height"></label>
+      </details>
+      <small>This practice edit stays in the guide.</small>
+      <div class="controls"><button type="button" id="cancel-item">Cancel</button><button type="submit" class="primary">Save example</button></div>
+    </form>
+  </dialog>
+</section>
+<script>
+(() => {
+  const catalogue = document.getElementById('catalogue');
+  const find = selector => catalogue.querySelector(selector);
+  const editor = find('dialog');
+  const form = find('#edit-item');
+  const filter = find('#find-item');
+  const message = find('#item-message');
+  const samples = [
+    {title:'Blue mug', price:20, stock:12, icon:'☕', weight:460, days:1, size:'15 × 12 × 14', description:'Blue ceramic mug'},
+    {title:'Red mug', price:22, stock:0, icon:'☕', weight:460, days:1, size:'15 × 12 × 14'},
+    {title:'Linen notebook', price:16, stock:5, icon:'📓', weight:240, days:2, size:'22 × 16 × 3', draft:true},
+    {title:'Blue canvas tote', price:40, stock:8, icon:'👜', partner:'Example Shop', weight:350, days:1, size:'30 × 24 × 4', openOrder:'T42 · 2 totes to ship'},
+    {title:'Pencil case', price:12, stock:6, icon:'✏️', partner:'Example Shop', weight:110, days:1, size:'22 × 9 × 3'},
+    {title:'Sketch pad', price:14, stock:9, icon:'📒', partner:'Paper Studio', weight:260, days:1, size:'25 × 19 × 2'}
+  ];
+  const shopSelect = find('#shop-select');
+  for (const shop of new Set(samples.map(item => item.partner).filter(Boolean))) {
+    shopSelect.add(new Option(shop, shop));
+  }
+  const holidays = new Map();
+  const dateInput = find('#return-date');
+  const singaporeDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Singapore'});
+  const readableDate = new Intl.DateTimeFormat('en-SG', {dateStyle:'long', timeZone:'UTC'});
+  const selectedShop = () => partners ? shopSelect.value : 'FDEM';
+  let items = structuredClone(samples);
+  let partners = false;
+  let current = null;
+
+  function part(parent, tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  function showReturnOptions(holiday) {
+    const editing = holiday && (!holiday.date || holiday.editing);
+    find('#schedule-return').hidden = !editing;
+    find('#return-scheduled').hidden = !holiday || editing || holiday.reminded;
+    find('#return-reminder').hidden = !holiday || editing || !holiday.reminded;
+    if (!holiday) return;
+
+    if (editing) {
+      const today = singaporeDate.format(new Date());
+      const extending = holiday.reminded;
+      dateInput.min = today;
+      if (extending && holiday.date >= today) {
+        const nextDay = new Date(holiday.date + 'T00:00:00Z');
+        nextDay.setUTCDate(nextDay.getUTCDate() + 1);
+        dateInput.min = nextDay.toISOString().slice(0, 10);
+      }
+      dateInput.value = holiday.pendingDate || '';
+      find('#date-label').textContent = extending ? 'Later return date (Singapore)' : 'Return date (Singapore)';
+      find('#cancel-date').hidden = !holiday.date;
+      return;
+    }
+    const date = readableDate.format(new Date(holiday.date + 'T00:00:00Z'));
+    find('#schedule-summary').textContent = 'Return reminder · ' + date + ' (Singapore)';
+    find('#return-question').textContent = 'Reminder preview · ' + date + ' — Ready to pack and ship new orders?';
+  }
+
+  function showHoliday(shop, shopItems) {
+    const paused = holidays.has(shop);
+    const openOrders = shopItems.filter(item => item.openOrder).length;
+    find('.holiday').classList.toggle('active', paused);
+    find('#holiday-title').textContent = shop + (paused ? ' · Holiday Mode on' : ' · Holiday Mode off');
+    find('#holiday-help').textContent = paused
+      ? 'Sales stay paused until you tap Resume Sales.'
+      : 'Pause all listings for this shop only.';
+    find('#holiday-toggle').hidden = paused;
+    showReturnOptions(holidays.get(shop));
+    const alert = find('#holiday-alert');
+    alert.hidden = !paused;
+    let due = 'No open orders.';
+    if (openOrders === 1) due = '1 order still needs shipping.';
+    if (openOrders > 1) due = openOrders + ' orders still need shipping.';
+    alert.textContent = 'Owner alert preview · ' + shop + ' paused sales. ' + due;
+  }
+
+  function draw() {
+    const rows = find('#item-rows');
+    rows.replaceChildren();
+    const shop = selectedShop();
+    const shopItems = items.filter(item => (item.partner || 'FDEM') === shop);
+    showHoliday(shop, shopItems);
+    const query = filter.value.trim().toLowerCase();
+    const visible = shopItems.filter(item => (item.title + ' ' + shop).toLowerCase().includes(query));
+    for (const item of visible) {
+      const row = part(rows, 'div', 'row', '');
+      const thumb = part(row, 'div', 'photo', item.photo ? '' : item.icon);
+      thumb.setAttribute('aria-hidden','true');
+      if (item.photo) part(thumb, 'img', '', '').src = item.photo;
+      const details = part(row, 'div', 'item-details', '');
+      part(details, 'div', 'item-title', item.title);
+      let status = holidays.has(shop) ? 'Paused' : 'Listed';
+      if (!item.stock) status = 'Out of stock';
+      if (item.draft) status = 'Draft';
+      if (item.removed) status = 'Off sale';
+      const identity = part(details, 'div', 'identity', shop + ' · ' + status);
+      identity.classList.toggle('paused', status === 'Paused');
+      const info = part(details, 'div', 'product-info', '');
+      part(info, 'strong', '', 'S$' + item.price.toFixed(2));
+      part(info, 'span', item.stock ? 'stock' : 'empty', item.stock ? item.stock + ' in stock' : 'Sold out');
+      if (item.openOrder) {
+        const order = part(details, 'a', 'order-due', item.openOrder);
+        order.href = '#partner-ship';
+      }
+      const actions = part(row, 'div', 'item-actions', '');
+      const edit = part(actions, 'button', '', 'Edit');
+      edit.setAttribute('aria-label', 'Edit ' + item.title);
+      edit.addEventListener('click', () => openEditor(item));
+      if (!item.draft && !item.removed) {
+        const stop = part(actions, 'button', 'stop-selling', 'Stop selling');
+        stop.setAttribute('aria-label', 'Stop selling ' + item.title);
+        stop.addEventListener('click', () => {
+          item.removed = true;
+          draw();
+          message.textContent = item.title + ' is off sale in this example.' +
+            (item.openOrder ? ' Check the open order below. If you can’t ship, tap I need help in the planned bot.' : '');
+          message.scrollIntoView({block:'nearest'});
+        });
+      }
+    }
+    if (!visible.length) rows.textContent = 'No matching products. Try another name.';
+    find('#item-count').textContent = visible.length + (visible.length === 1 ? ' item' : ' items');
+  }
+
+  function showGroup(showPartners) {
+    partners = showPartners;
+    find('#my-items').setAttribute('aria-pressed', String(!partners));
+    find('#partner-items').setAttribute('aria-pressed', String(partners));
+    find('.shop-picker').hidden = !partners;
+    find('#new-item').hidden = partners;
+    filter.value = '';
+    message.textContent = '';
+    draw();
+  }
+
+  function openEditor(item) {
+    current = item;
+    form.reset();
+    find('#product-heading').textContent = item ? 'Edit item' : 'Add my item';
+    find('#photo-error').textContent = '';
+    find('details').open = false;
+    for (const key of ['title','price','stock','description','weight','days','size']) {
+      form.elements.namedItem(key).value = item?.[key] ?? '';
+    }
+    editor.showModal();
+  }
+
+  form.addEventListener('invalid', event => {
+    const extra = event.target.closest('details');
+    if (extra) extra.open = true;
+  }, true);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const item = current || {draft:true, icon:'📦'};
+    const file = data.get('photo');
+    if (file.size) {
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+        find('#photo-error').textContent = 'Choose a JPG, PNG or WebP photo up to 10 MB.';
+        return;
+      }
+      if (item.photo) URL.revokeObjectURL(item.photo);
+      item.photo = URL.createObjectURL(file);
+    }
+    for (const key of ['title','description','weight','days','size']) item[key] = data.get(key).trim();
+    item.price = Number(data.get('price'));
+    item.stock = Number(data.get('stock'));
+    if (!current) items.unshift(item);
+    editor.close();
+    filter.value = '';
+    draw();
+    message.textContent = 'Saved in this example · ' + item.title;
+  });
+
+  filter.addEventListener('input', () => { message.textContent = ''; draw(); });
+  find('#cancel-item').addEventListener('click', () => editor.close());
+  find('#new-item').addEventListener('click', () => openEditor(null));
+  shopSelect.addEventListener('change', () => showGroup(true));
+  find('#holiday-toggle').addEventListener('click', () => {
+    const shop = selectedShop();
+    if (holidays.has(shop)) return;
+    holidays.set(shop, {date:'', reminded:false});
+    filter.value = '';
+    message.textContent = '';
+    draw();
+  });
+  dateInput.addEventListener('input', () => {
+    holidays.get(selectedShop()).pendingDate = dateInput.value;
+  });
+  find('#schedule-return').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!dateInput.reportValidity()) return;
+    const holiday = {date:dateInput.value, reminded:false};
+    holidays.set(selectedShop(), holiday);
+    showReturnOptions(holiday);
+  });
+  find('#preview-reminder').addEventListener('click', () => {
+    const holiday = holidays.get(selectedShop());
+    holiday.reminded = true;
+    showReturnOptions(holiday);
+  });
+  function editReturnDate(editing) {
+    const holiday = holidays.get(selectedShop());
+    holiday.editing = editing;
+    holiday.pendingDate = holiday.reminded ? '' : holiday.date;
+    showReturnOptions(holiday);
+  }
+  find('#change-date').addEventListener('click', () => editReturnDate(true));
+  find('#extend-holiday').addEventListener('click', () => editReturnDate(true));
+  find('#cancel-date').addEventListener('click', () => editReturnDate(false));
+  find('#resume-sales').addEventListener('click', () => {
+    const shop = selectedShop();
+    const holiday = holidays.get(shop);
+    if (!holiday?.reminded || holiday.editing) return;
+    holidays.delete(shop);
+    filter.value = '';
+    message.textContent = shop + ' ended Holiday Mode in this example.';
+    draw();
+  });
+  find('#my-items').addEventListener('click', () => showGroup(false));
+  find('#partner-items').addEventListener('click', () => showGroup(true));
+  find('#reset-items').addEventListener('click', () => {
+    for (const item of items) if (item.photo) URL.revokeObjectURL(item.photo);
+    items = structuredClone(samples);
+    holidays.clear();
+    shopSelect.selectedIndex = 0;
+    showGroup(false);
+  });
+  window.addEventListener('popstate', () => editor.close());
+  draw();
+})();
+</script>
+<h2>Take a break with Holiday Mode</h2>
+<ol>
+<li>Choose <strong>Partner items → Example Shop</strong>. Tap <strong>Start Holiday Mode</strong>. All its active listings pause together, even if you were searching for one product.</li>
+<li>Choose a return date and tap <strong>Set reminder</strong>. Check the owner alert too. Order <strong>T42</strong> still needs <a href="#partner-ship">shipping</a>.</li>
+<li>Tap <strong>Preview reminder</strong> to try the return-day message now. The offline guide only simulates the reminder.</li>
+<li>Tap <strong>Resume Sales</strong> when you can ship again. If you need more time, tap <strong>Extend Holiday</strong>, choose a later date and tap <strong>Set reminder</strong>.</li>
+</ol>
+<p>Sales stay paused if you don’t reply. Drafts, sold-out products and individually removed items stay unavailable when you return.</p>
+<p>In the planned bot, a partner can pause their own sales without owner approval. FDEM gets an alert automatically. The partner selector above is for trying different shops in the preview.</p>
+<h2>How the planned bot works</h2>
+<p><strong>For your own items</strong>, open <strong>My products</strong> and choose <strong>My items</strong>. Add photos and parcel details, or edit an existing product. Check the selling price, stock and shipping details before you confirm. New listings use <a href="#owner-orders">automatic publishing with a manual fallback</a>.</p>
+<p>Use <a href="#partner-price">Price my item</a> and select <strong>FDEM’s own item</strong> to calculate your profit. When you receive an order for your product, the packing reminder comes to you.</p>
+<p><strong>For partner items</strong>, choose <strong>Partner items</strong>. Each partner sees only their own products in Telegram.</p>
+<h2>Stop selling without waiting for approval</h2>
+<p>If you can’t ship an item, tap <strong>Stop selling</strong> on that product. A partner can do this for their own items at any time, even if an edit is waiting for review.</p>
+<ol>
+<li>Look for <strong>Off sale</strong>. If Shopee hasn’t confirmed the change, the planned bot will alert FDEM to check the listing immediately.</li>
+<li>Check <a href="#partner-ship">Orders to ship</a>. Any orders already placed still need attention. Tap <strong>I need help</strong> if you can’t send one.</li>
+</ol>
+<p>Try <strong>Partner items → Blue canvas tote → Stop selling</strong> in the example. Order T42 stays visible. Editing the stock later keeps the item off sale.</p>
+<h2>What changes when you edit?</h2>
+<p>A new price applies to future sales. Earlier orders keep their original figures. Set stock to zero when an item sells out. Always check the latest quantity before saving if a new order has just come in.</p>
+</article>
+<article id="partner-product" data-group="Product tools" hidden>
+<h1>Add a product</h1>
+<p>You can prepare these details now. The examples below show the planned Telegram chat.</p>
+<p>Already have a listing? Open <a href="#owner-products">My products</a> and tap <strong>Edit</strong>.</p>
+<h2>First time here?</h2>
+<p><strong>Partners</strong> open the private invite from FDEM and tap <strong>Start</strong>. Once FDEM confirms your shop, you can receive order alerts in this chat.</p>
+<p><strong>FDEM owner</strong> — Choose <strong>My items</strong> and <strong>Add item</strong>. Check the same details below, then confirm once to start publishing your own item.</p>
+<h2>What to send</h2>
+<p>Tap <strong>Add a product</strong>. The bot will ask one question at a time.</p>
+<ol>
+<li><strong>Send photos.</strong> Start with a clear front view. Add a close-up or a photo of each colour if useful.</li>
+<li><strong>Describe the item.</strong> For example, “Canvas tote, blue, fits an A4 folder.” Give each size or colour its own stock count and <a href="#partner-price">selling price</a>.</li>
+<li><strong>Pack one sample.</strong> Weigh it and measure the outside of the parcel. For example, 350 g and 30 × 24 × 4 cm.</li>
+<li><strong>Give your packing time.</strong> Say how soon you can hand it to the courier. Add any handling instructions.</li>
+</ol>
+<h2>Check before sending</h2>
+<blockquote>
+<p><strong>Blue canvas tote · S$40</strong><br />
+8 available · Ready in 1 working day<br />
+350 g · 30 × 24 × 4 cm<br />
+Keep dry · 2 photos</p>
+</blockquote>
+<p>Partners tap <strong>Edit</strong> to fix a detail or <strong>Send to FDEM</strong> to submit. Keep your private costs in the calculator. Only the selling price belongs in the listing.</p>
+<h2>What happens next?</h2>
+<p>FDEM reviews every new partner product. Approved listings go to Shopee automatically when available. FDEM handles manual publishing if needed.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Update</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waiting for review</td>
+<td>FDEM has your details. Wait for a reply.</td>
+</tr>
+<tr>
+<td>Changes requested</td>
+<td>Read the note, edit the details and send them back for review.</td>
+</tr>
+<tr>
+<td>Approved</td>
+<td>FDEM has accepted your product. Wait for the listing to go live.</td>
+</tr>
+<tr>
+<td>Rejected</td>
+<td>This submission is closed. Contact FDEM if you have questions.</td>
+</tr>
+<tr>
+<td>Live on Shopee</td>
+<td>Tap <strong>View on Shopee</strong> to check the listing. See <a href="#partner-ship">how to handle an order alert</a>.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<article id="partner-ship" data-group="Product tools" hidden>
+<h1>Orders to ship</h1>
+<p>Check whether your alert says <strong>Ship to customer</strong> or <strong>Prepare for collection</strong>. Here is a practice order you ship yourself.</p>
+<blockquote>
+<p><strong>Ship to customer · T42 · Parcel T42-01</strong><br />
+2 × Blue canvas tote<br />
+Hand to courier by <strong>17 December, 3 pm Singapore time</strong><br />
+<strong>I’ll pack it</strong> · <strong>I need help</strong></p>
+</blockquote>
+<p><a href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDI5Ny42Mzc4IDQxOS41Mjc2IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoRkRFTSBCdXNpbmVzcykgL0NyZWF0aW9uRGF0ZSAoRDoyMDAwMDEwMTAwMDAwMCswMCcwMCcpIC9DcmVhdG9yIChhbm9ueW1vdXMpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDAwMDEwMTAwMDAwMCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0ICh1bnNwZWNpZmllZCkgL1RpdGxlIChGREVNIHwgUHJhY3RpY2Ugc2hpcHBpbmcgbGFiZWwgfCBUNDIpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDc3MQo+PgpzdHJlYW0KR2F0biRhYD8qIyY7S1g5NzM8MUVBTl1qMUE8QFAqWV9AY2AzTkI8Jjg6YTFOOHQ8cHRjVV1TazskQDc9ME0nUHREdVswXTpjcW5VUz9EcXQuR1ItQT9sW1N1ME0qT2MnOFknWCw5NVFlS1BHRCMhbEJuXkw+ZSF0ZVc+MUcoI0IuJWdeJ1guWW9vUFxNQW0iKSVeV0wtZVNBWUQkdVEhV1tsPC9hRVJ0UkErXjlZXmxvJCFVLV5zKUFYQSs5a2EzJy4jWTJSakkuIWtlImt0YWs9XVpDci0hXz9dZ2s+QkdfVTdLLlRYUCpjUzhVbStmTENtNVZLNG86X0coRT8vMkZ1aEtgYWpkNlFvRDBBKHA1b29ROFw2bUEvJD8hXz91M1RadXVcSHA2L29kZCkoK0E8KChacGtCaD9tVl1fb0dqQWJcSy8uWj1TQzAwTypaKClHOklHbkJpSythQTRpIlBMYTdaT25fb1coMzgoRXBXTG1qS1VWYygwR0RXXyMtYW5zOmxWaUk8YiNWbFYwMztWIj9wP0NFUGBXTSllMlpMcWdgZ1o6cjlcWGc1aURuP19AMF1LTiRaUjRUW1QuYC5IXVZwbFNZZ19FT1luLHVBaid1NilBdCdFZyE9ZCoiO1hpM3NPRms2W0pKPUosK2hWZ0syLlpdR1dYTjs7cFolUzxTOjlxalIxKm4rWTNtMkFOUXFhLz9USD86aWNrKSNGXW1uOmRZMFQ0NCgkc3RjY0svJT9JL103ZitzamAxRyNUaHEkUWYnYUspdEBrNV4lTWs2cTVCKnVvSjs0VjRPaChMMCslMjM0M3FMcWw/ZCVpTldRKlxzRi1TMC04MzprXzkkTF4kMWIvNk9IYCwuKlNSTUtiJXInXGUsLToqUExkLT0tIVBUYFdpKz49TEpJUlMtSyVYciwuSSdXM1leMlAtTEAzRD1QKHBNYF1oU0t1Rj8kSnQ/c3BMNy03MDk/byVZYzNwVyU8X1lOQSY3WChoOkRtLFUlXUFxSUUxNH4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNTkyIDAwMDAwIG4gCjAwMDAwMDA4ODUgMDAwMDAgbiAKMDAwMDAwMDk0NCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxjNDc2NWY3ZTUxYTEzMWExYzNhMDRhYjE5YzZlYzA1Mj48YzQ3NjVmN2U1MWExMzFhMWMzYTA0YWIxOWM2ZWMwNTI+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjE4MDUKJSVFT0YK" download="FDEM-Practice-T42.pdf">Download Shipping Label</a></p>
+<p><strong>Practice PDF · A6</strong> — Use this sample to test your printer. Use the latest official label for a real parcel.</p>
+<h2>When FDEM collects from you</h2>
+<blockquote>
+<p><strong>Prepare for collection · #1025</strong><br />
+2 × Blue canvas tote · 16 December at 2 pm<br />
+<strong>Ready for collection</strong> · <strong>Report a problem</strong></p>
+</blockquote>
+<p>Set aside the items by order number. Tap <strong>Ready for collection</strong> when they’re ready. If you need more time or have a stock issue, tap <strong>Report a problem</strong> immediately. Check the items with FDEM at pickup. FDEM prints the final shipping label and hands the parcel to the courier.</p>
+<h2>When you ship to the customer</h2>
+<ol>
+<li><strong>Check the item, quantity and deadline.</strong> Tap <strong>I’ll pack it</strong> if you can meet the deadline. Tap <strong>I need help</strong> right away if stock is short or you may be late.</li>
+<li><strong>Download the label.</strong> Open this order in your private bot chat and tap <strong>Download Shipping Label</strong>. Check the order and parcel references. Each parcel needs its own label.</li>
+<li><strong>Print and pack.</strong> Open the PDF, tap <strong>Print</strong> and check the full label is clear. Attach it to the matching parcel. If you need a fresh copy, download it again from the same order.</li>
+<li><strong>Hand the parcel to the courier.</strong> Keep the drop-off or pickup receipt. Then tap <strong>Handed over</strong> so FDEM knows to check tracking.</li>
+</ol>
+<p><strong>Waiting for label</strong> means you can start packing while the bot looks for the file. If the label is missing near the deadline, unreadable or for a different parcel, tap <strong>I need help</strong> before sending.</p>
+<p>If an order changes or is cancelled, stop packing and check the latest instructions. If the courier already has it, let FDEM know immediately.</p>
+<h2>Can’t ship this product?</h2>
+<p>Taking a break? Tap <strong>My products → Start Holiday Mode</strong>. This pauses new sales and alerts FDEM. Check every open order before you leave.</p>
+<p>Choose your return date and tap <strong>Set reminder</strong>. When the bot checks in, tap <strong>Resume Sales</strong> once you can ship or <strong>Extend Holiday</strong> to choose a later date. Without a reply, your products stay paused.</p>
+<p>Use <a href="#owner-products">My products</a> → <strong>Stop selling</strong> to take your item off sale without waiting for FDEM. For an order already placed, tap <strong>I need help</strong> immediately so FDEM can follow up. Removing the listing keeps that order open.</p>
+<h2>Can’t find an alert?</h2>
+<p>The planned <strong>Orders to ship</strong> button will show your open orders. If you’re expecting an order and it’s missing, contact FDEM with the order reference.</p>
+<p>The deadline above is an example. Use the deadline supplied for your order. <a href="#partner-product">Prepare a product</a> · <a href="#partner-price">Check a price</a></p>
+</article>
+<article id="owner-collection" data-group="For the shop owner" hidden>
+<h1>Plan a collection</h1>
+<p>Order #1025 has items from two shops. Try adding a second order to the same trip and see how much you would keep. This offline example uses fictional amounts and messages.</p>
+<style>
+#collection {padding:20px;border-radius:14px;border:1px solid #c8d9d2;background:white;font-size:15px}
+#collection button {min-height:43px}
+#collection .primary {background:var(--deep);color:white}
+#collection .primary:hover {background:var(--green)}
+#collection button:disabled {cursor:default;opacity:.55}
+#collection .trip-heading {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#collection .trip-heading strong {font-size:18px}
+#collection p {margin:4px 0 12px}
+#collection .trip-fields {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+#collection label {font-weight:600;font-size:14px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0}
+#collection input[type=text] {font:inherit;font-size:16px;font-weight:400;border:1px solid #abc1b8;padding:8px 10px;width:100%;border-radius:7px;color:var(--ink)}
+#collection input[aria-invalid=true] {border-color:#9c3a20}
+#collection input[type=checkbox] {accent-color:var(--green);height:19px;width:19px;flex:none;margin:2px 0}
+#collection .choice {background:#f0f5f1;padding:12px;border-radius:8px;flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:10px;cursor:pointer}
+#collection .choice small {display:block;font-weight:400;font-size:14px;color:var(--muted)}
+#collection .summary {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-radius:8px;padding:10px 14px;margin:15px 0 8px;color:var(--deep);background:#e3f6ee}
+#collection .summary strong {font-size:23px}
+#collection .loss {background:#ffefdf;color:#863613}
+#collection #trip-error {color:#91350d}
+#collection summary {font-size:14px;color:var(--green)}
+#collection .trip-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+#collection .trip-reset {color:var(--green);border:none;margin-left:auto}
+#collection .leg {border-top:1px solid var(--rule);margin-top:15px;padding-top:13px}
+#collection .leg h3 {font-size:16px;margin:0}
+#collection .leg .reply {color:var(--green);font-weight:600}
+#collection .leg button {margin:3px 4px 3px 0}
+#collection #trip-next {margin-top:16px;border-radius:8px;background:#ebf3ef;padding:12px}
+@media(max-width:600px) {
+  #collection {padding:13px}
+  #collection .trip-fields {grid-template-columns:1fr;gap:8px}
+  #collection .trip-fields label {flex-direction:row;align-items:center}
+  #collection input[type=text] {width:35%}
+  #collection .trip-actions button {width:100%}
+}
+@media print {#collection button {display:none}}
+</style>
+<section id="collection" aria-label="Collection example">
+  <div class="trip-heading"><strong>#1025 · Two pickup stops</strong><span>Ship by 17 Dec, 3 pm</span></div>
+  <p>Example Shop · 2 blue totes<br>Paper Studio · 1 sketch pad</p>
+  <form id="trip-plan" autocomplete="off">
+    <label class="choice">
+      <input id="group-orders" type="checkbox">
+      <span>Add order #1026 to this trip
+      <small>Pick up a pencil case at Example Shop and add your own mug. Ship by 17 Dec, 4 pm.</small></span>
+    </label>
+    <div class="trip-fields">
+      <label>#1025 commission (S$)<input name="cut" inputmode="decimal" type="text" value="5"></label>
+      <label>Petrol and parking (S$)<input name="travel" inputmode="decimal" type="text" value="6"></label>
+      <label>Packing per parcel (S$)<input name="packing" inputmode="decimal" type="text" value="1"></label>
+      <label hidden>#1026 commission (S$)<input name="extraCut" inputmode="decimal" type="text" value="2"></label>
+      <label hidden>Mug profit before packing (S$)<input name="margin" inputmode="decimal" type="text" value="2"></label>
+    </div>
+    <details>
+      <summary>Optional collection fees</summary>
+      <p>Enter the amount agreed for each stop. Leave it at zero to cover the cost yourself.</p>
+      <div class="trip-fields">
+        <label>Example Shop (S$)<input name="exampleFee" inputmode="decimal" type="text" value="0"></label>
+        <label>Paper Studio (S$)<input name="paperFee" inputmode="decimal" type="text" value="0"></label>
+      </div>
+    </details>
+    <p id="trip-error" role="alert" hidden>Check the highlighted amounts. Use up to two decimal places.</p>
+    <div id="trip-result" role="status">
+      <div class="summary"><span id="trip-caption"></span><strong id="trip-net"></strong></div>
+      <p id="trip-breakdown"></p>
+      <p id="trip-tip"></p>
+    </div>
+    <div class="trip-actions">
+      <button class="primary" id="collect" type="button">I’ll collect</button>
+      <button id="check-split" type="button">Check separate shipping</button>
+      <button class="trip-reset" type="reset">Reset example</button>
+    </div>
+    <div id="split-review" class="leg" hidden>
+      <p>Each sender needs a separate parcel and its own confirmed label. Check this in Shopee before choosing separate shipping.</p>
+      <label class="choice"><input id="split-allowed" type="checkbox">Try the example with separate labels confirmed for #1025</label>
+      <div class="trip-actions"><button type="button" id="split-ship" disabled>Use separate parcels</button></div>
+    </div>
+  </form>
+  <div id="trip-preview" hidden>
+    <strong id="trip-instructions"></strong>
+    <div id="trip-stops"></div>
+    <p id="trip-next" role="status"></p>
+    <button type="button" id="back-to-trip">Back to estimate</button>
+  </div>
+</section>
+<script>
+(() => {
+  const find = selector => document.querySelector('#collection ' + selector);
+  const form = find('#trip-plan');
+  const group = find('#group-orders');
+  const splitAllowed = find('#split-allowed');
+  const money = cents => (cents < 0 ? '−' : '') + 'S$' + (Math.abs(cents) / 100).toFixed(2);
+
+  function estimate() {
+    const grouped = group.checked;
+    form.elements.extraCut.closest('label').hidden = !grouped;
+    form.elements.margin.closest('label').hidden = !grouped;
+    find('#check-split').hidden = grouped;
+    if (grouped) {
+      find('#split-review').hidden = true;
+      splitAllowed.checked = false;
+    }
+    const amounts = {extraCut:0, margin:0};
+    let valid = true;
+    for (const input of form.querySelectorAll('input[type=text]')) {
+      if (input.closest('label').hidden) continue;
+      const text = input.value.trim();
+      const format = input.name === 'margin' ? /^-?\d{1,6}(\.\d{0,2})?$/ : /^\d{1,6}(\.\d{0,2})?$/;
+      const accepted = format.test(text);
+      input.setAttribute('aria-invalid', String(!accepted));
+      if (!accepted) {
+        valid = false;
+        if (input.closest('details')) input.closest('details').open = true;
+      }
+      amounts[input.name] = Math.round(Number(text) * 100);
+    }
+    find('#trip-error').hidden = valid;
+    find('#trip-result').hidden = !valid;
+    find('#collect').disabled = !valid;
+    find('#split-ship').disabled = !splitAllowed.checked || grouped;
+    if (!valid) return;
+    const earnings = amounts.cut + amounts.extraCut + amounts.margin;
+    const fees = amounts.exampleFee + amounts.paperFee;
+    const packing = amounts.packing * (grouped ? 2 : 1);
+    const net = earnings + fees - amounts.travel - packing;
+    find('#trip-caption').textContent = net < 0 ? 'Estimated trip loss' : 'Estimated trip profit';
+    find('#trip-net').textContent = money(Math.abs(net));
+    find('.summary').classList.toggle('loss', net < 0);
+    find('#trip-breakdown').textContent = money(earnings) + ' earnings + ' + money(fees) +
+      ' fees − ' + money(amounts.travel) + ' travel − ' + money(packing) + ' packing';
+    const parcels = grouped ? '2 orders · 2 stops · 2 parcels' : '1 order · 2 stops · 1 parcel';
+    const guidance = net < 0 ? 'You need ' + money(-net) + ' more to break even.' : 'Check both stops can be ready in time.';
+    find('#trip-tip').textContent = parcels + '. ' + guidance;
+  }
+
+  function preview(collecting) {
+    const grouped = group.checked;
+    const stops = find('#trip-stops');
+    const next = find('#trip-next');
+    form.hidden = true;
+    find('#trip-preview').hidden = false;
+    find('#trip-instructions').textContent = collecting
+      ? 'Pickup preview · 16 Dec · Singapore time'
+      : 'Separate shipping preview · #1025';
+    stops.replaceChildren();
+    const partners = [
+      {name:'Example Shop', time:'2 pm', items:'#1025 · 2 blue totes' + (grouped ? ' / #1026 · 1 pencil case' : '')},
+      {name:'Paper Studio', time:'3 pm', items:'#1025 · 1 sketch pad'}
+    ];
+    function updateNext() {
+      if (partners.some(partner => partner.help)) {
+        next.textContent = 'Contact the partner who needs help and check the deadline before continuing.';
+      } else if (partners.every(partner => partner.collected)) {
+        next.textContent = grouped
+          ? 'Pack #1025 with both shops’ items. Pack #1026 separately with the pencil case and your mug. Print one matching label per order.'
+          : 'Pack the totes and sketch pad together for #1025. Print the matching label and check the courier deadline.';
+      } else {
+        next.textContent = 'Check each item at pickup. The earliest courier deadline is 17 Dec at 3 pm.';
+      }
+    }
+    for (const partner of partners) {
+      const leg = document.createElement('div');
+      leg.className = 'leg';
+      const title = document.createElement('h3');
+      title.textContent = partner.name;
+      const instructions = document.createElement('p');
+      instructions.textContent = partner.items + (collecting
+        ? '. Prepare for FDEM collection at ' + partner.time + '. FDEM will print the shipping label.'
+        : '. Download your assigned label and hand your parcel to the courier by 17 Dec, 3 pm.');
+      leg.append(title, instructions);
+      stops.append(leg);
+      if (!collecting) continue;
+      const reply = document.createElement('div');
+      reply.className = 'reply';
+      const ready = document.createElement('button');
+      ready.textContent = 'Ready for collection';
+      const help = document.createElement('button');
+      help.textContent = 'Report a problem';
+      leg.append(reply, ready, help);
+      ready.addEventListener('click', () => {
+        partner.help = false;
+        if (partner.ready) {
+          partner.collected = true;
+          reply.textContent = 'Collected by FDEM';
+          ready.hidden = true;
+          help.hidden = true;
+        } else {
+          partner.ready = true;
+          reply.textContent = 'Partner is ready';
+          ready.textContent = 'Mark collected';
+        }
+        updateNext();
+      });
+      help.addEventListener('click', () => {
+        partner.help = true;
+        partner.ready = false;
+        reply.textContent = 'Partner needs help';
+        ready.textContent = 'Ready for collection';
+        updateNext();
+      });
+    }
+    if (collecting) updateNext();
+    else next.textContent = 'Each shop ships its own parcel. Track both handovers separately.';
+    find('#trip-instructions').tabIndex = -1;
+    find('#trip-instructions').focus();
+  }
+
+  form.addEventListener('input', estimate);
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('reset', () => {
+    find('#split-review').hidden = true;
+    find('details').open = false;
+    requestAnimationFrame(estimate);
+  });
+  find('#check-split').addEventListener('click', () => {
+    find('#split-review').hidden = false;
+    splitAllowed.focus();
+  });
+  find('#split-ship').addEventListener('click', () => {
+    if (splitAllowed.checked && !group.checked) preview(false);
+  });
+  find('#collect').addEventListener('click', () => preview(true));
+  find('#back-to-trip').addEventListener('click', () => {
+    form.hidden = false;
+    find('#trip-preview').hidden = true;
+    find('#collect').focus();
+  });
+  estimate();
+})();
+</script>
+<h2>Who ships the order?</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What the customer bought</th>
+<th>Suggested next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only FDEM products</td>
+<td>You pack and ship.</td>
+</tr>
+<tr>
+<td>Items from one partner</td>
+<td>That partner packs and ships, even if the customer bought several items.</td>
+</tr>
+<tr>
+<td>Items from two partners, or from you and a partner</td>
+<td>You decide whether to collect and pack the order together. Use separate shipping only when Shopee confirms the parcels and labels.</td>
+</tr>
+<tr>
+<td>A partner needs help shipping</td>
+<td>Check whether you can collect in time. Agree on the handover before changing who ships.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Before leaving</h2>
+<ol>
+<li>Check the earliest shipping deadline. Allow time for the drive, packing and courier handover.</li>
+<li>Check what you will earn. Include travel once for the whole trip and packing for each parcel. Enter only collection fees you have agreed with each partner.</li>
+<li>Choose <strong>I’ll collect</strong>. Wait for each partner to confirm <strong>Ready for collection</strong>. If someone reports a problem, check the timing again.</li>
+</ol>
+<h2>At each stop</h2>
+<p>Check the order number, product and quantity. Mark the items collected when you have them. Keep each customer’s items together and keep different customers’ orders separate.</p>
+<h2>Before shipping</h2>
+<p>For an order you consolidate, you print the matching label and hand the parcel to the courier. Record the trip expense once. Check that each partner’s payment reflects their own sales and any agreed fee.</p>
+<p><a href="#owner-orders">Manage partner orders</a> · <a href="#partner-ship">What the partner sees</a> · <a href="#owner-profit">Check your profit</a></p>
+</article>
+<article id="owner-orders" data-group="For the shop owner" hidden>
+<h1>Manage partner orders</h1>
+<p>The person shipping the parcel gets the packing reminder. If several shops supply one order, <a href="#owner-collection">plan a collection</a> or check whether each shop can ship separately.</p>
+<h2>Before the first sale</h2>
+<ol>
+<li>Invite the partner to a private Telegram chat with the planned bot. Check that their shop is linked and they can acknowledge a test alert.</li>
+<li>Check the <a href="#partner-product">photos and product details</a>. Match each size or colour to its partner. Agree on the price, your cut and the costs each side covers.</li>
+<li>Ask the partner to <a href="#partner-ship">print the practice label</a> and confirm their pickup or drop-off arrangement.</li>
+</ol>
+<h2>Review a new product</h2>
+<p>Every new partner product needs your approval. The planned Telegram message will show the partner’s name, photos, price, stock and parcel details.</p>
+<ul>
+<li><strong>Approve</strong> when the product is ready to list.</li>
+<li><strong>Request changes</strong> to send a short note, such as “Please weigh the tote with its packaging.” Review the corrected version when it comes back.</li>
+<li><strong>Reject</strong> to close the submission.</li>
+</ul>
+<h2>After approval</h2>
+<p>The planned bot will try to publish the approved product automatically. For your own items, check the preview and confirm once.</p>
+<ol>
+<li><strong>Published</strong> — The person who submitted the item gets the <strong>View on Shopee</strong> link after the listing goes live.</li>
+<li><strong>Manual publishing needed</strong> — Use the prepared photos and details to list it in Seller Centre, then link the listing to the product.</li>
+<li><strong>Checking status</strong> — If the connection stopped midway, check for an existing listing before trying again. This avoids listing the product twice.</li>
+</ol>
+<h2>When a partner takes a break</h2>
+<p>Partners can start <a href="#owner-products">Holiday Mode</a> without your approval. The planned Telegram alert shows who paused sales and how many orders still need shipping. Follow up on open orders straight away. If any listing is still taking orders, the bot will flag it for you to check in Seller Centre.</p>
+<p>On the return date, the bot will ask the partner to <strong>Resume Sales</strong> or <strong>Extend Holiday</strong>. Their items stay paused until they confirm they can ship again. The same rule applies to your own break.</p>
+<h2>When a partner stops selling</h2>
+<p>Partners can take their own products off sale without your approval. The planned bot will tell you which product they removed and flag any orders still due. If Shopee hasn’t confirmed removal, check Seller Centre immediately and take the item off sale there if needed. Check for any orders that came in during the update.</p>
+<h2>Who prints the shipping label?</h2>
+<p>The person handing the parcel to the courier prints its label. When you collect items from partners and ship them together, you print the final label. Partners receive pickup instructions.</p>
+<p>The planned bot will look for the official label in Shopee or a designated email inbox. When the parcel matches, the seller gets a <strong>Download Shipping Label</strong> button. If the bot can’t find a clear match, check the order in Seller Centre and provide the correct PDF for that parcel. Only release the label to the assigned seller.</p>
+<h2>When an order arrives</h2>
+<p><strong>Send the alert when the order is ready to ship.</strong> Partner payouts happen later, when Shopee releases the money.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partner will pack</td>
+<td>Watch for handover before the deadline.</td>
+</tr>
+<tr>
+<td>No reply or alert failed</td>
+<td>Contact the partner directly. Check the order before trying again.</td>
+</tr>
+<tr>
+<td>Partner needs help</td>
+<td>Check whether an emergency pickup would let you ship in time. Confirm who will handle the parcel before leaving.</td>
+</tr>
+<tr>
+<td>Several shops in one order</td>
+<td>Compare <a href="#owner-collection">pickup costs</a> and the courier deadline. You make the final choice. Separate shipping needs a confirmed parcel and label for each sender.</td>
+</tr>
+<tr>
+<td>Ready for collection</td>
+<td>Check the quantity at pickup, then mark the items collected. Courier handover comes later.</td>
+</tr>
+<tr>
+<td>Partner handed it over</td>
+<td>Check the courier or Shopee tracking record.</td>
+</tr>
+<tr>
+<td>Order cancelled</td>
+<td>Tell the partner to stop. Check whether the courier already collected it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The bot and live order connection are planned. Until they are available, check open orders in Seller Centre. Income reports can arrive too late to tell a partner to ship.</p>
+<p><a href="#partner-ship">Example partner alert</a> · <a href="#owner-partners">Pay a partner</a></p>
+</article>
+<article id="owner-start" data-group="For the shop owner" hidden>
+<h1>Start with two sales</h1>
+<p>Try this example before your first partner payout. The products, amounts and commission rate are invented. You can do the exercise on paper today.</p>
+<h2>What belongs to you?</h2>
+<p>Imagine Shopee has released the money for both of these sales. The partner supplies the tote bag. You supply the mug.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">Your mug</th>
+<th style="text-align:right">Partner’s tote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selling price</td>
+<td style="text-align:right">S$20</td>
+<td style="text-align:right">S$100</td>
+</tr>
+<tr>
+<td>Shopee fees</td>
+<td style="text-align:right">S$3</td>
+<td style="text-align:right">S$15</td>
+</tr>
+<tr>
+<td>Shopee releases</td>
+<td style="text-align:right">S$17</td>
+<td style="text-align:right">S$85</td>
+</tr>
+<tr>
+<td>Set aside for partner</td>
+<td style="text-align:right">S$0</td>
+<td style="text-align:right">S$80</td>
+</tr>
+<tr>
+<td>What you keep before your own costs</td>
+<td style="text-align:right">S$17</td>
+<td style="text-align:right">S$5</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Check the money received.</strong> Shopee released S$17 + S$85 = <strong>S$102</strong>.</li>
+<li><strong>Set aside S$80 for the partner.</strong> In this example you earn 5% of the S$100 selling price. The partner covers the S$15 fee and pays you S$5.</li>
+<li><strong>Count your costs.</strong> The mug cost you S$10. You also spent S$3 on an advert. You have S$22 left after setting aside the partner’s money.</li>
+<li><strong>Work out profit.</strong> S$22 − S$10 − S$3 = <strong>S$9</strong>. Paying the S$80 later clears the amount owed. Deducting it again would understate profit.</li>
+</ol>
+<blockquote>
+<p><strong>Quick check</strong> — If only the mug payment has been released, the tote stays pending. Its S$80 stays out of the current partner payment.</p>
+</blockquote>
+<h2>Prepare your real products</h2>
+<p>Make one entry for each version you sell, such as a blue mug and a red mug. A product code, sometimes called an SKU, helps identify the exact version.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Detail to save</th>
+<th>Your item</th>
+<th>Partner item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product and code</td>
+<td>Blue mug, MUG-B</td>
+<td>Canvas tote, BAG-1</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>My shop</td>
+<td>Example Shop</td>
+</tr>
+<tr>
+<td>Cost or agreement</td>
+<td>S$10 per mug</td>
+<td>I earn 5% of the sale price</td>
+</tr>
+<tr>
+<td>Start date</td>
+<td>1 January</td>
+<td>1 January</td>
+</tr>
+<tr>
+<td>When to pay</td>
+<td>—</td>
+<td>Monthly, after release</td>
+</tr>
+</tbody>
+</table></div>
+<p>For your own products, choose one total cost or <a href="#owner-profit">add up the parts</a>. For a partner product, <a href="#owner-partners">record the agreement</a>. Keep real records in a private place outside the wiki.</p>
+<h2>What to do next</h2>
+<p><a href="#owner-income">Check Shopee income</a> for the same period and match one order to its payment. When the tracker is built, the plan is for it to remember each product and reuse those details on subsequent sales.</p>
+</article>
+<article id="owner-income" data-group="For the shop owner" hidden>
+<h1>Check Shopee income</h1>
+<p><strong>Released</strong> means Shopee has made the funds available to your shop. <strong>Pending</strong> means you are still waiting. A later transfer from Shopee to your bank is a separate event.</p>
+<h2>Check one order today</h2>
+<ol>
+<li>Sign in to Shopee Singapore Seller Centre. Look under <strong>Finance → My Income</strong>.</li>
+<li>Under <strong>Income Details</strong>, look for <strong>Released</strong>. Choose the dates you want to check and use <strong>Export</strong> if available. Save the file privately.</li>
+<li>Pick an order. Compare its order number, release date, deductions and released amount with the sale details. Use the order details to identify each product and quantity.</li>
+<li>Check the release date against the partner’s payment period. An order placed on 28 January and released on 3 February goes into the February monthly statement.</li>
+<li>If the export option is missing, check whether the account has permission to download income data. Screen labels may vary. <a href="#sources">Report instructions and sources</a></li>
+</ol>
+<p><strong>Expected result</strong> — You can explain the released amount and identify whose products were sold. If the file only gives an order total, keep the item details alongside it. See <a href="#owner-help">Fix a difference</a> for orders with several owners.</p>
+<h2>How the planned tracker will help</h2>
+<p><strong>Most days</strong> it should fetch orders and payments automatically. Check when it last updated and review any products it could not match. The shop’s direct connection still needs testing.</p>
+<p><strong>If an update is late</strong> you’ll be able to upload a report for the affected dates. The proposed review will show new entries, matches and differences. Compare the released total with Shopee before accepting the import. If the connection later finds the same payment, it should count once.</p>
+<p><strong>Before paying a partner</strong> compare the total for the same shop and release dates with Shopee. Check any difference before including the affected sale. Then <a href="#owner-partners">prepare the partner payment</a>.</p>
+</article>
+<article id="owner-partners" data-group="For the shop owner" hidden>
+<h1>Pay a partner</h1>
+<p>Use this checklist to agree on a trial and prepare a statement by hand. The planned tracker will calculate the statement and keep a payment history.</p>
+<h2>Agree on the deal first</h2>
+<p>Write down who owns each product, when the deal starts, what you earn and how often you pay. Partners cover most costs on their products, including all their Shopee fees. Record any costs you agree to share. Monthly payments are the default.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>If the agreement says…</th>
+<th>Write down…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You keep a percentage</td>
+<td>The rate and the price to use. Start with the price before seller-funded discounts unless this partner agrees to use the discounted price.</td>
+</tr>
+<tr>
+<td>You keep a fixed amount per item</td>
+<td>The amount for each unit sold</td>
+</tr>
+<tr>
+<td>You keep a fixed amount per order</td>
+<td>The amount and what happens if several partners share an order</td>
+</tr>
+<tr>
+<td>The partner gets a fixed amount per item</td>
+<td>The amount promised and how Shopee fees reduce it</td>
+</tr>
+<tr>
+<td>You split profit</td>
+<td>Which costs come out first and how to divide what remains</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a product with its own rate, record that exception alongside the partner’s usual deal. A fixed amount for you and a fixed amount for the partner are different agreements. Resolve any uncertainty before calculating the payment.</p>
+<h2>When a customer uses a voucher</h2>
+<p>Check two details for each partner. <strong>Which price sets your cut?</strong> Then check <strong>how much of the voucher you agreed to pay</strong>. If the split is unclear, confirm it before paying.</p>
+<p>Imagine a S$100 tote, a S$10 seller-funded voucher, S$15 in Shopee fees and a 5% commission. Shopee releases S$75. These three examples show how the agreement affects that payment.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Agreement</th>
+<th style="text-align:right">Your commission</th>
+<th style="text-align:right">You keep</th>
+<th style="text-align:right">Partner receives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before discount, partner covers the full voucher</td>
+<td style="text-align:right">S$5.00</td>
+<td style="text-align:right">S$5.00</td>
+<td style="text-align:right">S$70.00</td>
+</tr>
+<tr>
+<td>After discount, partner covers the full voucher</td>
+<td style="text-align:right">S$4.50</td>
+<td style="text-align:right">S$4.50</td>
+<td style="text-align:right">S$70.50</td>
+</tr>
+<tr>
+<td>Before discount, you cover S$2 and the partner covers S$8</td>
+<td style="text-align:right">S$5.00</td>
+<td style="text-align:right">S$3.00</td>
+<td style="text-align:right">S$72.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the last example, your S$2 contribution comes out of your S$5 cut. The S$75 already includes the voucher and fees. Show both deductions on the statement and count them once.</p>
+<h2>Example monthly statement</h2>
+<p><strong>Example Shop · February · One released sale</strong><br />
+The agreement gives you 5% of the selling price. This example has no discounts or refunds.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th style="text-align:right">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 February · BAG-1 · 1 tote sold</td>
+<td style="text-align:right">S$100.00</td>
+</tr>
+<tr>
+<td>Shopee fees paid by partner</td>
+<td style="text-align:right">−S$15.00</td>
+</tr>
+<tr>
+<td>Your cut</td>
+<td style="text-align:right">−S$5.00</td>
+</tr>
+<tr>
+<td>Partner earned</td>
+<td style="text-align:right">S$80.00</td>
+</tr>
+<tr>
+<td>Already paid towards this statement</td>
+<td style="text-align:right">S$0.00</td>
+</tr>
+<tr>
+<td><strong>Still to pay</strong></td>
+<td style="text-align:right"><strong>S$80.00</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Pay once</h2>
+<ol>
+<li>List each released sale for the period with its order number, product, quantity and deductions. Check refunds and <a href="#owner-help">unresolved amounts</a>.</li>
+<li>Check your cut against the agreement. In the example, S$80 for the partner plus S$5 for you equals the S$85 released.</li>
+<li>Check your payment history for earlier transfers. If you already paid S$30 towards this S$80, only S$50 remains.</li>
+<li>Make the agreed transfer yourself. Record the date, amount and transfer reference privately after it succeeds. If the bank shows a pending transfer, check its final status before retrying.</li>
+<li>Mark the statement paid when the outstanding amount reaches zero. Keep a copy for that partner containing only their sales and deductions.</li>
+</ol>
+<p>Next, <a href="#owner-profit">review your profit</a>. Your cut is already part of the money Shopee released.</p>
+</article>
+<article id="owner-profit" data-group="For the shop owner" hidden>
+<h1>Work out your profit</h1>
+<p>For a simple monthly check, use a consistent period and write down which payments you included. The example uses released money. The date for reporting your own sales is still <a href="#project-decisions">an open decision</a>.</p>
+<h2>Record the cost of one item</h2>
+<ul>
+<li><strong>Simple cost</strong> works well when you buy stock ready to sell. If ten identical mugs cost S$100 in total, each mug costs S$10. Selling two uses S$20 of product cost.</li>
+<li><strong>Detailed cost</strong> helps when you make an item. A mug with S$6 of materials, S$3 of labour and S$1 of packaging costs S$10.</li>
+</ul>
+<p>Use one method per item. If packaging is included in that S$10, counting the same packaging again under expenses will reduce your profit twice.</p>
+<p>When a supplier changes the price, keep the old cost and record the new cost with its start date. For example, a January sale can keep its S$10 cost even if the February cost rises to S$12.</p>
+<h2>Record other spending</h2>
+<ol>
+<li>Save the date, amount, what you bought and a private copy of the receipt. For example, record a single S$3 advertising charge.</li>
+<li>For a monthly subscription, note its usual amount and renewal date. Check each charge against the receipt or bank entry. A reminder and its matching payment represent one expense.</li>
+<li>Look for charges already taken out by Shopee or included in the product cost. Count each once. Receipt uploads and recurring entries are planned.</li>
+</ol>
+<h2>Close the month</h2>
+<p>Use the <a href="#owner-start">two practice sales</a> to check your figures.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Calculation</th>
+<th style="text-align:right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profit from your mug</td>
+<td>S$20 sale − S$3 fees − S$10 cost</td>
+<td style="text-align:right">S$7</td>
+</tr>
+<tr>
+<td>Your cut from the tote</td>
+<td>5% of S$100</td>
+<td style="text-align:right">S$5</td>
+</tr>
+<tr>
+<td>Advertising</td>
+<td>One charge</td>
+<td style="text-align:right">−S$3</td>
+</tr>
+<tr>
+<td><strong>Profit for this example</strong></td>
+<td>S$7 + S$5 − S$3</td>
+<td style="text-align:right"><strong>S$9</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Check outstanding partner payments separately. If you still hold the S$80, it belongs to the partner. A bank balance can also include other months’ transfers and money spent on stock you still have.</p>
+<p><strong>Before relying on a total</strong>, check for missing costs, pending refunds and unmatched orders. <a href="#owner-help">Find the cause of a difference</a>.</p>
+</article>
+<article id="owner-help" data-group="For the shop owner" hidden>
+<h1>Fix a difference</h1>
+<p>Start with one order number. Compare the same shop, dates and payment status on both sides.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivered order missing from a statement</td>
+<td>Look up its <a href="#owner-income">release date</a>. It may belong to the next period.</td>
+</tr>
+<tr>
+<td>Profit looks too high</td>
+<td>Check for missing product costs and partner items recorded as your own. Treat a blank cost as unknown.</td>
+</tr>
+<tr>
+<td>Profit looks too low</td>
+<td>Look for packaging counted twice, a fee deducted from an already reduced amount or a partner payment entered as another expense.</td>
+</tr>
+<tr>
+<td>One order appears twice</td>
+<td>Compare item codes, quantities and release references. One order can have several lines or adjustments. Count the same payment only once.</td>
+</tr>
+<tr>
+<td>An unfamiliar product appears</td>
+<td>Match the exact variation and product code to its owner. A similar title alone can give the wrong partner credit.</td>
+</tr>
+<tr>
+<td>A partner disputes a fee</td>
+<td>Compare their agreement and Shopee’s deductions for that order. Check whether the charge covers other items too.</td>
+</tr>
+<tr>
+<td>A report is missing</td>
+<td>Check the date range and download permissions. Keep the last verified totals and identify the gap.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A customer bought from two shops in one order</h2>
+<p>If Shopee gives separate charges for each item, use them. If you see only one shared charge, write down the amount and which items it covers. The sharing rule is still open. Keep that amount under review until the split is agreed.</p>
+<h2>A refund arrived after you paid the partner</h2>
+<p>Keep the original statement and proof of payment. Record the refund date and amount, any fee Shopee returned and the order involved. Check how the agreement treats your commission. The adjustment should be visible on its own. The rule for recovering a previous payment still needs a decision.</p>
+<h2>If you need help</h2>
+<p>Describe the problem with made-up identifiers and amounts. Try asking your AI assistant, “Using the FDEM wiki, walk me through an order for S$100 with S$15 in fees and a 5% cut. Why is my partner getting S$80?” <a href="#maintain">More ways to use the wiki</a></p>
+</article>
+<article id="project-decisions" data-group="Project notes" hidden>
+<h1>What we agreed</h1>
+<p><strong>Source</strong> — Owner interview, 15 December 2026. The owner confirmed option D for automation after discussing the difference between automatic syncing and having a report backup. The collaboration model is still untested. These decisions describe the intended tracker.</p>
+<h2>Confirmed requirements</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Interview</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Support different partner deals, including commission, a fixed payment to the partner and profit sharing.</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Partners absorb Shopee fees on their products. Your cut stays separate from those fees.</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Configure your cut by partner or product. Support a percentage of selling price, a fixed amount per item or a fixed amount per order. Percentage is the suggested default method. No actual rate has been set.</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Configure payment schedules per partner, monthly by default. Prepare itemised statements with sales, quantities, deductions, returns, refunds, your cut, amount due and payment status. You transfer the money and record payment.</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>Include partner earnings when Shopee releases the money. Show pending and released amounts separately.</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>Track the shop’s own products, purchased or made, alongside partner products. Show own-product profit, partner earnings for the shop and combined profit after expenses.</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>Choose either one cost or detailed components per product. Keep the cost history for previous sales.</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>Include one-off and recurring business expenses with receipt uploads.</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>Start with Shopee Singapore and Singapore dollars.</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>Use automatic syncing for ordinary updates and report uploads for gaps or unavailable access. Begin with reports while checking direct access.</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>Set the percentage commission basis per partner. Use the price before seller-funded discounts by default, with an after-discount option. Partners cover most costs on their products, including all their Shopee fees under Q2. Record any shop contribution separately.</td>
+</tr>
+<tr>
+<td>Q13</td>
+<td>Every new partner product needs your <a href="#owner-orders">approval</a> before it can go live on Shopee. You can approve it, ask for changes or reject it.</td>
+</tr>
+<tr>
+<td>Q14</td>
+<td>Publish approved products automatically when the shop connection allows it. Prepare the photos and listing details for manual publishing if needed. Include FDEM’s own products.</td>
+</tr>
+<tr>
+<td>Q15</td>
+<td>Partners can <a href="#owner-products">stop selling</a> their own products immediately without owner approval. This lets them act quickly when they cannot ship. Keep existing orders visible for follow-up.</td>
+</tr>
+<tr>
+<td>Q16</td>
+<td>Partners can start <a href="#owner-products">Holiday Mode</a> immediately without approval to pause all their products. Notify the owner and keep existing orders and shipping reminders active. Other sellers can keep taking orders.</td>
+</tr>
+<tr>
+<td>Q17</td>
+<td>On the chosen return date, remind the seller in Telegram. Only <strong>Resume Sales</strong> reopens eligible items. <strong>Extend Holiday</strong> sets a later reminder. No reply keeps sales paused.</td>
+</tr>
+<tr>
+<td>Q18</td>
+<td>Partners <a href="#partner-ship">download and print labels</a> for parcels they ship. Retrieve the official label from Shopee or email and match it to the assigned parcel.</td>
+</tr>
+<tr>
+<td>Q19</td>
+<td>Identify mixed orders automatically and recommend <a href="#owner-collection">FDEM collection</a>. The owner chooses collection or separate shipping when supported. Single-seller orders ship directly. Allow emergency pickup, grouped trips, a cost estimate and agreed collection fees.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Your own products</h2>
+<p>Use the same pricing, photo submission, publishing and order reminders for items you sell yourself. The proposed flow lets you confirm your own listing once. Your items carry no partner commission or partner payout.</p>
+<p>The owner requested a <a href="#owner-products">My products</a> page to see and edit existing products. The guide includes a practice version with a <strong>Stop selling</strong> button.</p>
+<h2>What partners need</h2>
+<p>The owner prefers a private Telegram bot with short prompts and familiar buttons. Keep technical details in the project notes.</p>
+<ul>
+<li><strong>Price my item.</strong> Show a partner what they would earn after fees, commission, product cost, packing and postage. The <a href="#partner-price">practice calculator</a> also suggests a price for a profit goal.</li>
+<li><strong>Add a product.</strong> Let partners send photos and the <a href="#partner-product">details needed to list, process and ship the item</a>.</li>
+<li><strong>Orders to ship.</strong> Partners ship their own parcels or prepare items for FDEM pickup. <a href="#partner-ship">Example alerts</a></li>
+</ul>
+<p>The owner confirmed who packs and ships. Q12 about the cost of those tasks is still open. The calculator uses amounts entered by the partner for each estimate.</p>
+<h2>Why keep the upload option?</h2>
+<p>If a sync fails near payday, the owner can still check released payments using an export. Supporting both paths adds matching work. An upload and a later sync that describe the same release must produce one financial entry. <a href="#technical-imports">Import design</a></p>
+<h2>Questions that change the numbers</h2>
+<p>These need a decision before the affected calculation can run automatically. Keep unresolved cases visible.</p>
+<ol>
+<li><strong>Promotion costs.</strong> What share of a seller-funded voucher should the partner cover by default? Which other costs does the shop share? How should Shopee-funded vouchers, shipping and subsidies affect the calculation? <a href="#owner-partners">Voucher examples</a></li>
+<li><strong>Shared orders.</strong> How should one order fee or a fixed commission be shared between owners? Which rule wins when a product exception and an order rule overlap?</li>
+<li><strong>Refunds.</strong> Does the shop return its cut on a full or partial refund? What happens to fees retained by Shopee, negative balances and amounts already paid?</li>
+<li><strong>Other deals.</strong> How do fixed partner payments account for fees? Which costs enter profit sharing and who carries a loss?</li>
+<li><strong>Dates.</strong> Which date sets the rate, cost and own-product profit period? Which day ends each partner’s cycle? How should late corrections appear?</li>
+<li><strong>Cost changes.</strong> How should old and new stock with different purchase prices be costed if they sell together?</li>
+</ol>
+<h2>Product choices still open</h2>
+<p>Confirm the collection fee policy, how to put individually removed items back on sale and the remaining edit permissions. The proposed rules allow stock updates directly and ask the owner to review prices, photos, descriptions and shipping dimensions. Decide who books courier pickup or drop-off and when to follow up on unanswered alerts. Confirm access to statements, required history, expected order volume, backup and retention needs, hosting and budget.</p>
+<p><a href="#owner-start">Shop owner example</a> · <a href="#sources">Source checks</a> · <a href="#technical-design">System design</a></p>
+</article>
+<article id="sources" data-group="Project notes" hidden>
+<h1>Sources and evidence</h1>
+<p>Reviewed 15 December 2026. The wiki uses the owner’s decisions for business rules, published guidance for Shopee features and worked examples to explain calculations.</p>
+<h2>Owner interview</h2>
+<p>The project conversation on 15 December 2026 supplies the <a href="#project-decisions">decision record</a>. Q1–Q5 cover partner arrangements and release timing, Q6–Q8 cover products and expenses, and Q9–Q10 cover Singapore and hybrid automation. In Q11 the owner selected a configurable discount basis with the pre-discount default and clarified that partners absorb most costs. The exact voucher split remains open. The partner arrangements are untested and all example amounts are fictional.</p>
+<p>The owner subsequently prioritised simplicity, partner pricing, photo submissions and alerts for partners who pack and ship their own orders. Telegram is the preferred interface. In Q13 the owner chose B, requiring owner approval for every new partner product. In Q14 the owner chose C, automatic publishing with a manual fallback, and requested the same automation for FDEM items plus an overview for editing existing products. Live listing access still needs verification.</p>
+<p>In Q15 the owner explicitly allowed partners to remove their own products without approval because of the risk of missed deliveries. The design uses <strong>Stop selling</strong> to take the listing off sale while retaining order and payment records. The shop’s access to automatic removal still needs verification.</p>
+<p>In Q16 the owner requested Holiday Mode for partners, with immediate activation, an owner notification and continued handling of open orders. In Q17 the owner chose C, a return-date reminder with explicit confirmation to resume sales or an option to extend the holiday. The preview uses Singapore dates. Live Telegram reminders and pausing individual sellers through Shopee require testing.</p>
+<p>In Q18 the owner asked for partner self-printing with labels retrieved from Shopee or email. The proposed design checks Shopee first. The A6 example is fictional and illustrates the download step.</p>
+<p>In Q19 the owner chose hybrid fulfilment. The bot should recommend collection for mixed orders and let the owner decide. Trip grouping, emergency pickup and cost estimates are part of the plan. The preview uses fictional stops, amounts and times. The fee policy and live parcel capabilities remain open.</p>
+<h2>Telegram and shipping alerts</h2>
+<p>A partner must initiate a private chat before receiving bot messages. A start link can carry an invitation reference. Telegram documents receiving photos and using buttons for responses. <a href="https://core.telegram.org/bots" target="_blank" rel="noopener noreferrer">Bot introduction</a> · <a href="https://core.telegram.org/bots/features#deep-linking" target="_blank" rel="noopener noreferrer">Start links</a> · <a href="https://core.telegram.org/bots/api#message" target="_blank" rel="noopener noreferrer">Message fields</a> · <a href="https://core.telegram.org/bots/api#inlinekeyboardbutton" target="_blank" rel="noopener noreferrer">Inline buttons</a></p>
+<p>Packed weight and dimensions matter for some delivery methods. Shopee describes separate tracking for certain split parcels. Verify the actual seller account, supported locations, carrier rules and label process before sending separate instructions for a mixed order. <a href="https://help.shopee.sg/portal/4/article/76690" target="_blank" rel="noopener noreferrer">Shopee Singapore shipping guidance</a> · <a href="https://help.shopee.sg/portal/4/article/76563" target="_blank" rel="noopener noreferrer">Shopee Singapore split parcels</a></p>
+<h2>Shipping documents</h2>
+<p>Shopee describes printing waybills from the desktop order list or order details. Its packing guide recommends checking each waybill against the order. Telegram documents sending files through a bot. <a href="https://mms.file.susercontent.com/api/v4/11195002/mms/sg-11195002-bmlg5-msy00r5oe2h513?app_type=shopee#page=43" target="_blank" rel="noopener noreferrer">Shopee seller permissions, page 43</a> · <a href="https://mms.file.susercontent.com/api/v4/11195002/mms/sg-11195002-bmlg2-msxzz7zug6q0ba?app_type=shopee#page=33" target="_blank" rel="noopener noreferrer">Shopee packaging guide, page 33</a> · <a href="https://core.telegram.org/bots/api#senddocument" target="_blank" rel="noopener noreferrer">Telegram document delivery</a></p>
+<p>Test direct retrieval permissions for the shop and check whether actual label emails carry a PDF or a link. Verify parcel identifiers and timing before enabling automatic delivery.</p>
+<h2>Shopee income downloads</h2>
+<p>Shopee’s sub-account guide describes permission to view income and download statements or income CSV files. See the permissions glossary on page 45. <a href="https://mms.file.susercontent.com/api/v4/11195002/mms/sg-11195002-bmlg5-msy00r5oe2h513?app_type=shopee#page=45" target="_blank" rel="noopener noreferrer">Shopee sub-account guide</a></p>
+<p>A third-party walkthrough describes the release-date filter and export under Finance → My Income. It provides the starting point for <a href="#owner-income">checking income</a>. Verify the exact labels and file contents in the owner’s Singapore account. <a href="https://support.sitegiant.com/knowledge-base/how-to-retrieve-income-statement-from-marketplaces/" target="_blank" rel="noopener noreferrer">SiteGiant export walkthrough</a></p>
+<h2>Direct access</h2>
+<p>Shopee Open Platform is the intended route to investigate. A Singapore integration overview highlights the need to check application access and shop authorisation. The official portal could not be inspected in this review. The owner’s eligibility, permitted data, costs and connection behaviour remain unverified. <a href="https://www.tva.sg/tools/marketplace-radar/shopee-sg" target="_blank" rel="noopener noreferrer">Singapore integration overview</a> · <a href="https://open.shopee.com/" target="_blank" rel="noopener noreferrer">Shopee Open Platform</a></p>
+<h2>Evidence still needed</h2>
+<ul>
+<li>A redacted Singapore income export and corresponding order details to identify transaction keys, line-level coverage, signs, dates and adjustments.</li>
+<li>A comparison of the same released sale from an export and an authorised connection before automatic reconciliation is treated as working.</li>
+<li>A sample partner agreement with fictional amounts covering discounts, refunds and shared charges to settle the <a href="#project-decisions">open money rules</a>.</li>
+</ul>
+<p>Record the source, date, scope and verification result here as evidence arrives. Keep private originals outside the wiki. <a href="#maintain">Maintenance instructions</a></p>
+</article>
+<article id="technical-bot" data-group="Project notes" hidden>
+<h1>Telegram bot design</h1>
+<p><strong>Proposed workflow.</strong> The owner and partners use private Telegram chats. The guide includes a <a href="#partner-price">working price estimate</a> and a <a href="#owner-products">practice product list</a>. Live shop connections are planned. The <a href="#project-decisions">decision record</a> identifies open policies.</p>
+<h2>One task at a time</h2>
+<p>Offer <strong>My products</strong>, <strong>Price my item</strong>, <strong>Add a product</strong> and <strong>Orders to ship</strong>. Ask one question at a time, show units, remember the last completed step and allow back, edit, cancel and resume. A shipping alert must leave any product draft intact.</p>
+<h2>Connect the right partner</h2>
+<p>Issue a short-lived single-use invitation tied to a partner. After the partner taps Start, validate the invite and confirm identity before linking the Telegram user and private chat IDs to the partner. Check the active link and record ownership on every action. Revoke access when a partner leaves. Confirm that a test alert was acknowledged before depending on the channel. <a href="#sources">Telegram sources</a></p>
+<h2>Estimate a price</h2>
+<p>Load agreed fees for the product and show their source and date. Ask for cost, packing and postage paid by the partner, then a price or profit goal. Return estimated partner profit, payout and each deduction. Use only the chosen listing price when creating a draft. Treat private costs and target profits as calculator inputs.</p>
+<p>The <a href="#technical-money">money rules</a> describe the simple one-item model. Require explicit terms for vouchers, multi-item orders and other deals before estimating those cases. Keep estimates out of actual sales, released income and statements.</p>
+<h2>Accept a product</h2>
+<ul>
+<li>Keep a draft keyed by partner and product with private photo references, description, variants, stock, selling price, packed weight and dimensions, preparation time and handling details. Confirm units and validate required fields before submission.</li>
+<li>Group photo uploads by draft and media group. Accept supported image sizes and types, keep private originals outside the wiki and show the received count. Repeated updates must preserve one copy of each upload.</li>
+<li>Confirm a summary before submission. Save the submitted version as <strong>Waiting for review</strong> and send it to the shop owner.</li>
+</ul>
+<h2>Require owner approval</h2>
+<p>Only the shop owner can approve a new partner product, request changes or reject it. Record the decision, reviewer, time and submitted version together. A correction creates a new version for review. Ignore duplicate or outdated button presses.</p>
+<p>For an FDEM product the proposed owner confirmation also approves the current version. Route its shipping tasks to the owner and exclude partner fees and partner statements.</p>
+<h2>Publish and update</h2>
+<ul>
+<li>Publish only the current approved version when authorised. Keep one pending attempt per shop, product and version. After a timeout, reconcile against existing listings before retrying or offering the manual fallback. If publishing is unavailable, give the owner the approved listing text and photos to use in Seller Centre.</li>
+<li>Link the actual Shopee listing and variations to the local product and its owner. Verify it is live before notifying the submitter with its URL. Send shipping tasks only to the responsible account.</li>
+<li>Include existing Shopee products in <strong>My products</strong> after matching listing and variation identifiers. Hold uncertain ownership for owner review. Scope reads, edits and photo access to the authenticated shop and partner. An owner can switch between FDEM and partner products.</li>
+<li>Apply edits to the linked listing. Compare the last known version and available stock with current data before writing. On a conflict, show the latest details for review. Keep earlier orders and settlements intact.</li>
+</ul>
+<h2>Stop selling</h2>
+<ol>
+<li>Authorise the partner against the affected products or variations. Immediately accept <strong>Stop selling</strong> for their own items without an owner review, including while another edit is pending. Scope changes to their items in a shared listing.</li>
+<li>Record the removal request and disable queued publication, stale approvals and automatic relisting for the item. Issue the removal promptly. Deduplicate retries. Recheck an in-flight publication and reconcile any late success against the removal request.</li>
+<li>Show <strong>Stopping sales</strong> until Shopee confirms the item is off sale. If access is missing, the request fails or the outcome is uncertain, alert the owner immediately with the affected listing and manual action needed. Verify the current marketplace status before showing <strong>Off sale</strong>.</li>
+<li>Notify the owner of the removal and flag open orders for both parties, including orders that arrive during the change. Keep orders, reminders, ownership history and settlements intact. Escalate a partner’s <strong>I need help</strong> response immediately. A separate decision governs relisting.</li>
+</ol>
+<h2>Holiday Mode</h2>
+<ol>
+<li>Use the authenticated seller identity to scope the pause to that seller’s products and variations. Record the holiday and queue the owner notification together, without waiting for approval. Include the seller, open order count and a link to outstanding tasks. Deduplicate retries.</li>
+<li>Block new publication and reactivation for that seller immediately. Include listings hidden by filters and recheck pending writes. Preserve stock, individual removals, draft state and existing orders. Keep order alerts running for orders received during the pause transition.</li>
+<li>Request a pause for each affected listing or variation. Verify each result against Shopee. For mixed listings, isolate only that seller’s variations. If isolation is unavailable or a pause fails, alert the owner immediately for manual action. Show any incomplete pauses separately.</li>
+<li>Record the seller’s return date in Singapore time and schedule one private reminder per holiday and date revision. Starting the pause is independent of setting a date. On the due date, offer <strong>Resume Sales</strong> and <strong>Extend Holiday</strong>. If delivery fails, retry the current reminder. Keep sales paused through failures, missing dates and unanswered messages.</li>
+<li><strong>Extend Holiday</strong> requires a later date. Save the new date and replace the previous reminder atomically. Invalidate old callbacks and check the active seller, holiday and revision on every action. Cancelling the date change keeps the existing pause and reminder.</li>
+<li>Only an explicit <strong>Resume Sales</strong> confirms the return. Recheck ownership, original availability, approval, stock and individual removals. Resume only eligible listings paused by that holiday. Deduplicate retries and ensure that delayed messages cannot undo a newer pause. Keep open shipping tasks active throughout.</li>
+</ol>
+<h2>Choose who ships</h2>
+<ol>
+<li>Match each variation to its seller and count distinct sellers per order, including FDEM. For a single seller, route directly to that seller. For multiple sellers, suggest FDEM collection and present the <a href="#owner-collection">trip estimate</a>, stops and earliest deadline to the owner. Flag unknown ownership or an infeasible handover for review.</li>
+<li>Wait for the owner’s decision. Offer separate shipping only for confirmed parcel assignments with valid labels for each sender. For collection, verify the permitted parcel arrangement, size, weight and handover timing. Give the final label to FDEM. If a partner requests emergency pickup, recheck any existing courier booking and handover status before reassigning.</li>
+<li>Group compatible stops by partner, location and pickup window. Keep line quantities, parcel labels and deadlines tied to the original orders. Share only each partner’s own pickup time, order references and items. A collection task carries no buyer label. Ask partners to mark ready or report a problem. Escalate a problem to the owner and recheck deadlines.</li>
+<li>Record collection against each order line. Check that every required line for a parcel is present before final packing. The owner confirms courier handover separately. If a plan changes, invalidate previous tasks and label access, notify affected sellers and preserve any recorded handovers. Reconcile cancellations against each affected customer order. Deduplicate retries by plan version and task.</li>
+</ol>
+<h2>Download a shipping label</h2>
+<p>The <a href="#partner-ship">partner guide</a> shows the proposed experience. Use the same path for FDEM’s own parcels.</p>
+<ol>
+<li>Prefer an authorised Shopee shipping document when available. The proposed second source is a dedicated email folder or forwarding address for trusted label messages. Extract the original PDF attachment. For a link, verify the provider and retrieve it only through an authorised connection. Both sources require testing with this shop.</li>
+<li>Match shop, order, parcel or tracking reference and current seller assignment. Require an unambiguous match. A batch PDF must be separated and verified parcel by parcel before release. Hold unmatched, stale or conflicting documents for the owner to check. Offer a manual attachment to the correct parcel if needed.</li>
+<li>Track the source document ID, file fingerprint and current version per parcel. Reuse an identical document received from both sources. Store the original privately and preserve its dimensions, barcode and print quality. Keep real labels and buyer details outside the wiki.</li>
+<li>In the assigned seller’s private chat, show <strong>Waiting for label</strong> until a match is ready. Then enable <strong>Download Shipping Label</strong> and notify the seller. Recheck seller access, assignment, cancellation and current document version on every download. Invalidate previous buttons after replacement, reassignment or cancellation. Alert the seller if a printed copy needs replacing.</li>
+<li>A second download returns the current label for the same parcel. Keep shipment booking, printing, handover and financial release independent. Escalate missing labels before the shipping deadline.</li>
+</ol>
+<h2>Route orders separately from payments</h2>
+<ol>
+<li>Use fresh, verified order status and a dispatch deadline from Shopee or owner confirmation in Seller Centre. The owner needs a manual alert path while direct access is pending. A released-income import cannot trigger a shipping alert.</li>
+<li>Resolve the fulfilment plan first. A direct single-seller packing alert may precede the label. For mixed orders use the owner’s confirmed plan. Route missing deadlines and stale status to the owner. Recheck cancellation before dispatch.</li>
+<li>Store each task with its plan version, order lines, assignee and action (prepare for collection or ship). Queue the alert with the task in the same transaction. Deduplicate source updates, outbound attempts and button callbacks. Show only the assigned items, variations, quantities, references and applicable local deadline. Restrict shipping data to the assigned shipper.</li>
+<li>Track queued, sent, acknowledged, help requested, handover reported and carrier confirmed separately. A Telegram send response shows that Telegram accepted the message. Require explicit acknowledgement to know the partner has seen it.</li>
+<li>Retry temporary failures with limits and recheck the current state before each attempt. Escalate a blocked chat, unlinked partner, overdue reply, missing handover or help request to the owner. Let partners retrieve open tasks. Confirm reminder timing with the owner.</li>
+<li>On changes, invalidate stale buttons and notify only the affected partners. On cancellation, stop reminders and escalate any parcel already handed over. A partner’s handover report never creates a Shopee shipment or triggers a financial release.</li>
+</ol>
+<p>See <a href="#technical-checks">verification cases</a> and <a href="#technical-imports">order import requirements</a>. Direct order access, carrier support, the label handoff and multi-origin eligibility for this shop require verification.</p>
+</article>
+<article id="technical-design" data-group="Project notes" hidden>
+<h1>System design</h1>
+<p><strong>Proposed design.</strong> The offline guide includes a working one-item price estimate. The live Telegram bot, accounting application, database and Shopee connection are future work. The <a href="#project-decisions">owner decisions</a> define the requirements.</p>
+<h2>Before payment</h2>
+<p>The <a href="#technical-bot">partner workflow</a> handles price estimates, product submissions and shipping alerts. Resolve the variation owner and parcel before asking a partner to dispatch. Use the latest order status for fulfilment and separate release events for partner statements. A pricing estimate, product draft or shipping confirmation creates no financial entry.</p>
+<h2>Follow a sale</h2>
+<ol>
+<li><strong>Collect</strong> order lines and released income through <a href="#technical-imports">file import or automatic sync</a>. Preserve source identities and timestamps.</li>
+<li><strong>Match</strong> each product variation to the shop or a partner. Attach the cost or agreement version relevant to that sale. Send unknown matches to review.</li>
+<li><strong>Calculate</strong> the separate amounts for the shop and each partner using the <a href="#technical-money">money rules</a>. Reconcile each release to Shopee’s total.</li>
+<li><strong>Report</strong> pending sales, released earnings, expenses, profit and outstanding partner balances. Display the last successful update and any unresolved entries affecting a total.</li>
+<li><strong>Settle</strong> eligible amounts into a partner statement. Record external transfers against that statement. Keep historical statements reproducible after corrections.</li>
+</ol>
+<h2>Minimum records</h2>
+<p>These records describe the information each feature needs. Scope each business record to its shop. Store money as integer SGD cents and rates with exact decimal precision. Keep source offsets and use Asia/Singapore for proposed local reporting boundaries.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Data and relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shop and partner</td>
+<td>Shop ID, market, currency, partner ID, schedule and effective dates</td>
+</tr>
+<tr>
+<td>Product variation</td>
+<td>Shop listing and variation identifiers, seller code, product owner and dated ownership history</td>
+</tr>
+<tr>
+<td>Agreement version</td>
+<td>Partner, optional product, method, recipient, rate or amount, pre- or post-discount basis, cost shares by category, fee rule, effective interval and schedule</td>
+</tr>
+<tr>
+<td>Cost version</td>
+<td>Product variation, effective interval, one total or component list and computed unit cost</td>
+</tr>
+<tr>
+<td>Import and source record</td>
+<td>Source, time range, fingerprint, status, original identifiers, row references and validation outcome</td>
+</tr>
+<tr>
+<td>Order and line</td>
+<td>Shop order ID, source line identity, variation, quantity, price components, status and event times</td>
+</tr>
+<tr>
+<td>Fulfilment plan</td>
+<td>Order, version, owner’s choice, line assignments, parcel references, dispatch deadline and responsible shipper</td>
+</tr>
+<tr>
+<td>Collection trip and stop</td>
+<td>Trip ID, partner, pickup location and time, linked order lines, quantities, readiness, handover, agreed fee and trip expense reference</td>
+</tr>
+<tr>
+<td>Release or adjustment</td>
+<td>Stable source event identity, order link, type, signed components, net cents and release time</td>
+</tr>
+<tr>
+<td>Allocation</td>
+<td>Event and line links, owner, applicable versions, inputs, calculated amounts, unresolved amount and reason</td>
+</tr>
+<tr>
+<td>Expense</td>
+<td>Category, amount, date, optional recurrence occurrence and private receipt reference</td>
+</tr>
+<tr>
+<td>Statement and transfer</td>
+<td>Partner, period, included allocation IDs, frozen totals, transfer reference, date and amount applied</td>
+</tr>
+<tr>
+<td>Review history</td>
+<td>Source record, reason, resolution, actor and time. Link corrections back to the original entry.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Boundaries that protect the figures</h2>
+<ul>
+<li>A single order can contain many owners and multiple release or refund events. Each release allocation can contribute to only one active partner settlement.</li>
+<li>Eligibility depends on released funds and a resolved allocation. Calculate the outstanding balance from recorded transfers. A successful transfer changes that balance and leaves profit intact.</li>
+<li>Store the resolved inputs and rule versions on calculated lines. Apply later changes prospectively unless an explicit correction is recorded. Preserve issued statements with linked adjustments.</li>
+<li>Use a transaction for each posting and its allocations. Enforce unique event and transfer identities in storage so concurrent retries cannot double post.</li>
+<li>Keep access credentials on the server in protected storage. Limit report fields to what reconciliation needs. Keep receipts and imports private, check shop ownership on reads and writes, and scope statement exports to a single partner.</li>
+</ul>
+<h2>Build and verify in stages</h2>
+<ol>
+<li>Validate an actual redacted SG report layout, then import a practice batch with known totals. Test overlap and review handling.</li>
+<li>Add product matching, versioned rules, expense tracking, statements and a monthly view. Reproduce the <a href="#owner-start">worked example</a>.</li>
+<li>Verify direct access for this shop. Compare synced data with the same export and test recovery after a gap before relying on unattended updates.</li>
+</ol>
+<p>Use the <a href="#technical-checks">verification cases</a> for each stage. When a feature ships, add its real entry point, setup, storage changes and recovery instructions here and update the relevant owner page.</p>
+</article>
+<article id="technical-money" data-group="Project notes" hidden>
+<h1>Money rules</h1>
+<p><strong>Scope</strong> — Internal profit tracking in SGD. The <a href="#project-decisions">owner decisions</a> set the business rules. The formulas below cover simple sales with known allocations. Complex cases remain under review until their terms are settled.</p>
+<h2>Partner price estimate</h2>
+<p>The <a href="#partner-price">offline calculator</a> in the HTML reader covers one item sold on its own without discounts. Sample fees of 10% for Shopee and 5% for FDEM are fictional. The user can change both percentages and enter fixed fees. For a fixed-only commission, set FDEM’s percentage to zero and include the agreed amount once in fixed fees.</p>
+<ul>
+<li>Estimated payout = selling price − estimated Shopee fees − FDEM commission − fixed fees.</li>
+<li>Seller profit = payout − item cost − packing and postage paid by the seller. Count only costs outside the preceding deductions. For FDEM-owned items, set FDEM commission to zero in both pricing modes and exclude any fixed internal cut from the fees entered.</li>
+<li>Suggested price = (desired profit + item cost + packing and postage + fixed fees) divided by the share remaining after both percentages. Round up to cents and increase if the rounded charges would miss the goal.</li>
+</ul>
+<p>The example rounds each percentage charge to the nearest cent, with halves rounded up. Keep the estimate separate from actual settlement, where the release and recorded deductions govern. A price quote has no effect on a partner balance.</p>
+<h2>Collection estimates</h2>
+<p><a href="#owner-collection">Plan a collection</a> estimates the shop’s earnings from the selected orders. Add commissions, own-product profit before trip costs and agreed collection fees. Subtract travel once per trip and packing once per final parcel. Use the current trip estimate when adding stops changes the travel cost.</p>
+<p>The example uses two partner visits, a S$6 trip, S$1 packing per order and zero fees. Order #1025 earns S$5 commission, leaving a S$2 loss. Adding #1026 contributes S$2 commission and S$2 own-product profit. S$9 earnings less S$6 travel and S$2 packing leaves S$1. The estimate covers the entered costs only.</p>
+<p>Fee inputs are optional scenarios. The charging policy is open. Only an agreed fee can reduce a partner’s balance. Record it once on the partner statement and once as the corresponding shop earnings in the same transaction. Keep the original Shopee release intact. Record actual trip costs once, reconcile receipts to those entries and preserve the original transaction on retries. Planning, marking ready and collecting products create no payout.</p>
+<h2>Keep three totals distinct</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Total</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Released income</td>
+<td>Amount Shopee actually released for the selected events, including signed adjustments</td>
+</tr>
+<tr>
+<td>Partner balance</td>
+<td>Partner earnings allocated to released events, plus agreed adjustments, less confirmed transfers</td>
+</tr>
+<tr>
+<td>Shop profit</td>
+<td>Own-product profit + shop earnings from partner sales − general business expenses for the selected period</td>
+</tr>
+</tbody>
+</table></div>
+<p>For each release, check that <strong>shop proceeds before own costs + partner amounts before transfers + unresolved amount = actual released amount</strong>. Report unresolved amounts separately. A mismatch needs investigation even if rounding seems likely.</p>
+<h2>Simple sales</h2>
+<p>Use line totals for the quantity sold. In the examples the only deduction is a known Shopee fee. Read actual fees from the source. All rates and amounts here are fictional.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Calculation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Own product</td>
+<td>Net amount allocated to shop line − units × historical unit cost</td>
+<td>S$17 − 1 × S$10 = S$7 profit</td>
+</tr>
+<tr>
+<td>Percentage commission</td>
+<td>Agreed selling price base × rate</td>
+<td>S$100 × 5% = S$5 for shop</td>
+</tr>
+<tr>
+<td>Fixed cut per item</td>
+<td>Units × cut per unit</td>
+<td>3 × S$2 = S$6 for shop</td>
+</tr>
+<tr>
+<td>Fixed cut per order</td>
+<td>Apply once to each qualifying order under the agreement</td>
+<td>One S$3 cut on a three-line order = S$3 for shop</td>
+</tr>
+<tr>
+<td>Partner amount on a commission deal</td>
+<td>Net release allocated to partner goods − shop cut</td>
+<td>S$85 − S$5 = S$80 for partner</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fee check.</strong> The S$85 already includes the S$15 deduction on the S$100 tote. The shop earns S$5 on the agreed selling price. Subtracting S$15 again or calculating 5% of S$85 would give the wrong result for this example.</p>
+<p><strong>Other arrangements.</strong> Store who receives a fixed amount. For a fixed partner payment, calculate the partner’s entitlement under its explicit fee terms and assign the residual to the shop. For profit sharing, record the agreed cost base, split, fee treatment and loss policy. Hold these deals for review until their terms preserve the owner’s partner-fee rule.</p>
+<h2>Seller-funded vouchers</h2>
+<p>Apply <a href="#project-decisions">Q11</a> per partner for percentage deals. Keep the commission basis independent of the voucher cost split. Separate the seller-funded portion from platform funding. Flag unclear funding or missing cost shares for review.</p>
+<ol>
+<li>Calculate commission on the price before the seller-funded discount by default. If the partner uses the discounted price, subtract the eligible discount once when calculating the base. Fixed cuts retain their agreed amount.</li>
+<li>For a voucher already deducted from the released amount, shop earnings equal commission less the shop’s agreed contribution. The partner covers the remaining voucher amount and the full Shopee fee on their item.</li>
+<li>Partner amount equals the actual allocated release less shop earnings. Store the gross commission, each party’s contribution and net earnings so a statement can explain the result. Exclude the same contribution from general expenses.</li>
+</ol>
+<p>See the <a href="#owner-partners">three voucher examples</a> for a S$75 release.</p>
+<h2>Historical and period handling</h2>
+<ul>
+<li>Match a sale to one ownership record and one applicable agreement or cost version. A proposed product exception takes priority over the partner default where unambiguous. Flag conflicting rules.</li>
+<li>Keep a pending estimate outside payable totals. Use the release instant for the partner period. Proposed month boundaries run from local midnight on the first up to, but excluding, the start of the next month.</li>
+<li>For partial releases preserve the unpaid remainder. Avoid charging a fixed commission again on subsequent releases. Hold the split for review until the allocation method is agreed.</li>
+<li>For refunds, preserve the source adjustment, refunded item, returned fees, original allocation and prior settlement. Apply a linked correction only once the clawback terms are known.</li>
+<li>Calculate with exact decimals until allocation. Document the rounding rule before posting fractional cents. Preserve every source cent and keep any unassigned remainder visible.</li>
+<li>Recognise each expense once. Deduplicate recurring occurrences by series and period. A receipt supports the expense. A missing cost requires a review flag.</li>
+</ul>
+<h2>End-to-end check</h2>
+<p>The <a href="#owner-profit">practice month</a> has S$102 released, S$80 allocated to the partner, S$10 own-product cost and S$3 advertising. Shop profit is <strong>S$9</strong>. A confirmed S$30 transfer reduces the outstanding partner balance to S$50. The same month still shows S$9 profit.</p>
+<p><a href="#technical-checks">Check more cases</a> · <a href="#project-decisions">Review unresolved decisions</a></p>
+</article>
+<article id="technical-imports" data-group="Project notes" hidden>
+<h1>Imports and sync</h1>
+<p><strong>Proposed contract.</strong> Both input paths feed the same order and payment records. Direct access, official field names, available identifiers and the export layout for this shop still need verification. <a href="#sources">Evidence and limits</a></p>
+<h2>Inputs to verify</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Information needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orders</td>
+<td>Shop and order identifiers, source line identity, listing and variation IDs, product code, quantity, price, discounts, status and dates</td>
+</tr>
+<tr>
+<td>Shipping</td>
+<td>Current fulfilment status and update time, ship-by deadline with timezone, parcel and line mapping, carrier and tracking state for <a href="#technical-bot">partner alerts</a></td>
+</tr>
+<tr>
+<td>Shipping labels</td>
+<td>Authorised Shopee document or email attachment, shop, order, parcel and tracking references, assigned seller, document version, fingerprint and private file reference</td>
+</tr>
+<tr>
+<td>Released income</td>
+<td>Order link, event or transaction ID when available, release timestamp, signed fees, shipping, subsidies, adjustments, currency and amount released</td>
+</tr>
+<tr>
+<td>Refunds and reversals</td>
+<td>Reference to original order or line, adjustment ID, event date, refund and fee changes</td>
+</tr>
+<tr>
+<td>Shop records</td>
+<td>Product owner, cost or agreement versions, schedules, expenses and transfers</td>
+</tr>
+</tbody>
+</table></div>
+<p>An income export may need a companion order report for item-level detail. Use a redacted sample to verify headers, formatting, timezone, signs, identifiers and whether each row represents a line, an order or an event. Preserve identifiers as text. Reject incompatible currency or malformed required fields with a row-level reason.</p>
+<h2>One path for both sources</h2>
+<ol>
+<li>Stage each file or sync page with shop, source, covered interval and receipt time. Use a file hash to recognise identical uploads. Different files may overlap.</li>
+<li>Parse into common records and preserve source references. Use stable shop + order + line identities for items and shop + release or adjustment identity for money. A repeated product or order ID alone cannot identify a payment.</li>
+<li>Match existing records across sources. Link both observations to one event when identity is reliable. If source identifiers differ, use verified cross-references. Route ambiguous matches, altered amounts or missing keys to review.</li>
+<li>Preview new, already matched and unresolved rows. Reconcile signed totals against the source for the same release window. Keep unmatched funds visible outside partner statements.</li>
+<li>Commit validated changes atomically with uniqueness constraints. Attach corrections as linked revisions or adjustments. Persist progress only after the batch is durable.</li>
+<li>Re-run matching after missing product details arrive. Recalculate affected open entries and preserve issued statements. Report coverage, exceptions and the last successful update.</li>
+</ol>
+<h2>Recovery</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Expected behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upload overlaps a previous report</td>
+<td>Match per event and add only genuinely new payments</td>
+</tr>
+<tr>
+<td>Sync resumes after manual upload</td>
+<td>Attach the sync observation to the existing event. Check totals after overlap.</td>
+</tr>
+<tr>
+<td>Network or authorisation failure</td>
+<td>Show stale coverage, offer an upload for the gap and resume from the last committed position after recovery</td>
+</tr>
+<tr>
+<td>Repeated page or interrupted write</td>
+<td>Retry safely using stored event identities. Avoid advancing past a failed page.</td>
+</tr>
+<tr>
+<td>Schema change or ambiguous date</td>
+<td>Quarantine affected rows with the source location. Keep last verified figures accessible.</td>
+</tr>
+<tr>
+<td>Late refund</td>
+<td>Link a separate adjustment to the original sale and flag any paid statement</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Before enabling automatic updates</h2>
+<p>Verify current application eligibility and shop authorisation, order and payment access, historical coverage, pagination, rate limits, token renewal and revocation in Shopee’s portal. Record verified details and dates in <a href="#sources">sources</a>. Compare the same orders and released totals through both paths. Keep credentials and personal fields out of examples and logs.</p>
+<p><a href="#technical-design">System design</a> · <a href="#technical-checks">Verification cases</a> · <a href="#owner-income">Owner fallback guide</a></p>
+</article>
+<article id="technical-checks" data-group="Project notes" hidden>
+<h1>Verification cases</h1>
+<p>All amounts are fictional SGD. The <a href="#owner-start">practice sales</a> provide the baseline. Each row is an independent scenario unless it refers to that baseline.</p>
+<h2>Offline calculator</h2>
+<ul>
+<li>At S$40, sample rates of 10% and 5%, S$18 cost and S$2 packing and postage, expect S$34 payout and S$14 profit. A S$14 goal returns S$40.</li>
+<li>Reduce the price to S$20. Show a S$3 loss. Increase fixed fees by S$1 and the loss becomes S$4.</li>
+<li>Clear a required field or enter combined fees of 100%. Hide stale totals and explain what to fix. Reset restores the example. Confirm the calculator sends no data.</li>
+<li>Select FDEM’s own item with the sample inputs. Expect S$36 after fees and S$16 profit. A S$16 profit goal returns S$40. Switching back restores the partner commission.</li>
+</ul>
+<h2>Practice product list</h2>
+<p>Search for a mug. Change its price, stock and photo. Check the result, switch to partner items and back, then reset. Confirm that cancelling an edit preserves the old value and a new practice item starts as a draft.</p>
+<p>Stop selling the sample blue tote. Verify that it shows <strong>Off sale</strong>, order T42 is still accessible, the pencil case is still listed and a later stock edit leaves the tote off sale. Reset restores the sample.</p>
+<p>Filter Example Shop to one item and start Holiday Mode. Both listings should pause, with T42 visible and one open order in the owner alert preview. Check that FDEM and Paper Studio remain active. Set a return date and preview the reminder. Leave it unanswered, switch shops and return. Both items should still be paused. Extend to a later date and verify the reminder updates. Remove one item during the break. Preview the new reminder and choose <strong>Resume Sales</strong>. Only the other item should resume. FDEM’s draft and sold-out item should keep their states across a holiday.</p>
+<h2>Mixed orders and collections</h2>
+<ul>
+<li>Check #1025 at the sample costs. Expect a S$2 loss. Add #1026 and expect S$1 profit, two stops and two parcels. A S$1 fee at each stop adds S$2 in either case. Verify invalid amounts hide totals and reset restores the example.</li>
+<li>Preview collection. Verify only Example Shop sees the pencil case. Report a problem, resolve it, then mark each stop ready and collected. Keep the orders separate for packing. Check that separate shipping requires confirmed labels.</li>
+<li>For the live bot, check FDEM-only, one partner with multiple items, FDEM plus partner, two partners and emergency reassignment. Preserve seller ownership, suppress stale instructions and limit label access to the current shipper. Recheck late or cancelled orders and conflicting courier bookings. Confirm one expense per trip, one posting per agreed fee and zero duplicate payouts on retries.</li>
+</ul>
+<h2>Shipping labels</h2>
+<ul>
+<li>In the offline reader, open <strong>Orders to ship</strong> and download the A6 practice PDF. Confirm order T42, parcel T42-01, two totes and the sample marking. Check that the download works with the standalone HTML file.</li>
+<li>For the planned bot, try a Shopee label, a matching email attachment and a repeat download. Expect one current label for the assigned parcel. Keep the order open until handover.</li>
+<li>Check an email with several labels, a split order, a replacement label and a mismatched parcel. Prevent access by another partner or a former assignee. Check a cancellation and stale buttons. Alert the owner if matching fails.</li>
+</ul>
+<h2>Planned partner bot</h2>
+<ul>
+<li>Start a partner holiday twice. Verify a single owner notification, partner-only scope, blocked publication and continuing shipping reminders. Simulate one failed pause and verify an immediate owner alert. Check that a delayed resume cannot undo a new pause or an individual removal.</li>
+<li>Check one Telegram reminder per scheduled Singapore date. Repeated delivery, no answer, a failed send, a cancelled extension and stale buttons after rescheduling must leave sales paused. Only a valid confirmation can resume eligible listings.</li>
+<li>Check that expired invites, unlinked accounts and other partners cannot view or change a draft, order or private document.</li>
+<li>Remove a partner’s own listing without approval while an edit is pending. Verify that another partner’s items stay listed and stale approvals cannot reactivate the removed product. Simulate a failed removal and check the urgent manual alert. Confirm existing orders and newly received orders remain actionable.</li>
+<li>Submit two photos and a variation. Retry one upload and interrupt the draft with an order alert. Resume with the same two photos, quantities and parcel details.</li>
+<li>Submit a new product from a returning partner. Verify that only the owner can approve it. A pending, returned or rejected submission must stay unpublished.</li>
+<li>Request changes, resubmit and press the previous approval button. The revised version still needs review. Approve it twice and verify a single decision. Show <strong>Live on Shopee</strong> only after confirming publication.</li>
+<li>Simulate an accepted listing with a lost response. Check for it before retrying. Verify that a manual listing can link to the same product and an edit updates the existing listing once.</li>
+<li>Confirm an owner product once. Route the packing task to the owner with zero FDEM commission and no partner balance. Block one partner from opening another’s item. Flag stale stock after a concurrent sale.</li>
+<li>Send the same ready-to-ship event twice. Only the responsible partner should see one actionable order. A payout import alone must never start dispatch.</li>
+<li>Confirm failed delivery, missed acknowledgement and help requests reach the owner. Recheck a cancellation before a retry. Keep a mixed order under review until the parcel mapping is known.</li>
+<li>Separate acknowledgement, partner handover and tracked shipment. Verify that none of these actions changes a partner’s payable balance.</li>
+</ul>
+<h2>Baseline</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One mug, S$20 sale, S$3 fee, S$10 cost</td>
+<td>S$17 released, S$7 own profit</td>
+</tr>
+<tr>
+<td>One tote, S$100 sale, S$15 fee, 5% cut on selling price</td>
+<td>S$85 released, S$5 shop earnings, S$80 due to partner</td>
+</tr>
+<tr>
+<td>Both sales and S$3 advertising</td>
+<td>S$102 released, S$80 partner balance, S$9 shop profit</td>
+</tr>
+<tr>
+<td>Record S$30 of the S$80 payment, retry that transfer reference, then pay remaining S$50</td>
+<td>S$50 outstanding after retry, zero after the second distinct transfer. Profit stays S$9.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Seller-funded voucher</h2>
+<p>Use the <a href="#owner-partners">partner guide example</a> with a S$100 price, S$10 voucher, S$15 Shopee fee and 5% rate. Each resolved case must reconcile to the same S$75 release.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Agreement</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default basis, partner covers voucher</td>
+<td>S$5 shop earnings, S$70 payable</td>
+</tr>
+<tr>
+<td>After-discount override for another partner who covers the voucher</td>
+<td>S$4.50 shop earnings, S$70.50 payable. The first partner keeps the default basis.</td>
+</tr>
+<tr>
+<td>Default basis, shop covers S$2</td>
+<td>S$5 commission less S$2 gives S$3 shop earnings and S$72 payable. Count the S$2 once.</td>
+</tr>
+<tr>
+<td>Cost split unknown</td>
+<td>Flag the allocation for review. The commission basis alone cannot determine the split.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Business behaviour</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28 January order, 31 January delivery, 3 February release</td>
+<td>Pending in January, eligible in February under the monthly schedule</td>
+</tr>
+<tr>
+<td>Two partners with different cycles</td>
+<td>Apply each schedule independently. One partner’s statement contains only their allocations.</td>
+</tr>
+<tr>
+<td>Three units, S$2 per item</td>
+<td>S$6 shop cut</td>
+</tr>
+<tr>
+<td>Three lines, one agreed S$2 order cut</td>
+<td>S$2 shop cut across the eligible order</td>
+</tr>
+<tr>
+<td>Different product rate or cost takes effect</td>
+<td>Historical inputs remain reproducible. Missing or conflicting versions prompt review.</td>
+</tr>
+<tr>
+<td>S$6 materials, S$3 labour, S$1 packaging</td>
+<td>Same S$10 unit cost as the simple method. Avoid a second packaging expense.</td>
+</tr>
+<tr>
+<td>Subscription imported and receipt attached twice</td>
+<td>One expense for the occurrence. Next period can have its own charge.</td>
+</tr>
+<tr>
+<td>Shared fee, ambiguous voucher, missing cost or fractional cent without a policy</td>
+<td>Show an unresolved amount or incomplete profit and the reason. Hold affected payouts where relevant.</td>
+</tr>
+<tr>
+<td>Full or partial refund after payment</td>
+<td>Preserve the paid statement, link the adjustment and flag unresolved recovery terms.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Import behaviour</h2>
+<ul>
+<li>Import the same report twice, then sync the same sales. The baseline still contains two sales and S$102 released.</li>
+<li>Import two overlapping date ranges concurrently. Each unique release counts once. Separate legitimate adjustments on one order survive.</li>
+<li>Interrupt a batch before commit, then retry. Confirm that the last successful position and totals agree.</li>
+<li>Change a required column, submit an unknown product and supply conflicting amounts for the same event. Each problem must be traceable to its source and excluded from automatic settlement until resolved.</li>
+<li>Compare pending and released views before and after a late sync. The partner balance increases exactly once on release.</li>
+</ul>
+<p>Record the tested version, inputs, observed results and remaining gaps in the <a href="#log">change history</a> when these checks run. <a href="#technical-money">Money rules</a> · <a href="#technical-imports">Import design</a></p>
+</article>
+<article id="maintain" data-group="Project notes" hidden>
+<h1>Using AI with this wiki</h1>
+<h2>Ask a question</h2>
+<p>Open the FDEM Business project in your AI assistant and point it to <code>wiki/index.md</code>. The offline reader lets you search and read on your own. For a chat without project access, provide the relevant Markdown pages.</p>
+<p>Try these prompts with made-up amounts.</p>
+<ul>
+<li>“Use the FDEM wiki to explain my first partner statement in plain English. Show your calculation and link the page.”</li>
+<li>“A partner’s S$100 order was released in February and refunded in March. Which decisions do we still need before working out the next payment?”</li>
+<li>“Show me what is planned and what I can do today to prepare my shop records.”</li>
+<li>“Use the partner guide to explain how a S$5 commission can leave me with S$3 after a voucher. What do I need to agree with the partner?”</li>
+</ul>
+<h2>Maintain the knowledge base</h2>
+<ol>
+<li><strong>Read.</strong> Start at the <a href="#index">index</a> and follow the relevant links. Check <a href="#project-decisions">decisions</a>, <a href="#sources">sources</a> and the actual implementation for the question at hand.</li>
+<li><strong>Classify.</strong> Distinguish an owner decision, platform evidence, a proposed design, an example and observed product behaviour. Cite the source and date. If they conflict, flag the exact conflict and keep the affected calculation open.</li>
+<li><strong>Incorporate.</strong> Put rules in the decision record, verified external facts in sources and technical behaviour in the matching reference. Update the associated owner task and verification case. Preserve superseded decisions with dates in the log. Use fictional data throughout.</li>
+<li><strong>Connect.</strong> Link new pages from the index using a single bullet under the relevant section. Link back to a related page. Keep filenames stable and use relative Markdown links. Append a dated entry to <a href="#log">change history</a> with the reason, source, impacted pages and remaining questions.</li>
+<li><strong>Verify.</strong> Recalculate examples, review affected links, look for stale claims and test the described steps against the released feature. Clearly mark any untested step. Regenerate the offline edition and check the changed pages, search and print preview.</li>
+</ol>
+<h2>Refresh the offline copy</h2>
+<p>The browser copy is generated from the Markdown pages. It works locally without an account. Online sources require a connection. A maintainer needs Python 3.10 or newer and the <code>markdown-it-py</code> package. The initial build used version 4.0.0.</p>
+<p>Run <code>python wiki/build.py</code> from the project folder. The builder checks that the index lists every page once and that local page links resolve. It writes <code>FDEM Wiki.html</code> next to the wiki folder. Edit the Markdown pages for content, <code>wiki/reader.html</code> for navigation, <code>wiki/calculator.html</code> for the estimate and <code>wiki/products.html</code> for the practice catalogue. Interactive examples appear before the first subheading on their pages.</p>
+<p>Edit <code>wiki/collection.html</code> for the trip estimate and partner message preview. The builder embeds the fictional <code>output/pdf/FDEM-Practice-T42.pdf</code> so the shipping example works offline. Use synthetic details only. Test the download after rebuilding.</p>
+<p>For a periodic review, ask “Audit the FDEM wiki for contradictions, orphan pages, stale source checks, unsupported feature claims and examples whose totals disagree. Show the evidence for each issue.”</p>
+</article>
+<article id="log" data-group="Project notes" hidden>
+<h1>Change history</h1>
+<h2>15 December 2026 · First edition</h2>
+<ul>
+<li>Captured the <a href="#project-decisions">owner’s ten decisions</a>, including hybrid automation, and recorded the remaining questions.</li>
+<li>Added the <a href="#owner-start">two-sale walkthrough</a>, income, partner payment, expense and troubleshooting guides.</li>
+<li>Documented the <a href="#technical-design">proposed design</a>, money calculations, import handling and acceptance examples. Direct Shopee access and actual report fields remain unverified.</li>
+<li>Indexed the <a href="#sources">sources</a> and added an offline reader with search and a <a href="#maintain">maintenance workflow</a>.</li>
+<li>Checked navigation on all 14 pages in desktop and phone-sized Chrome windows, search, printing and the arithmetic behind the practice sales.</li>
+</ul>
+<h2>15 December 2026 · Partner promotions</h2>
+<p>The owner selected option C in <a href="#project-decisions">Q11</a>. Percentage commission uses the pre-discount price by default, with a partner-specific choice. Partners absorb most costs. The <a href="#owner-partners">partner guide</a>, <a href="#technical-money">money rules</a> and <a href="#technical-checks">checks</a> now distinguish commission from voucher contributions. The default voucher split remains open.</p>
+<h2>15 December 2026 · Partner guide and pricing</h2>
+<ul>
+<li>The owner asked for simple instructions, a pricing breakdown, product photos and shipping alerts. Partners pack and ship their items. Telegram is the preferred channel.</li>
+<li>Added a working <a href="#partner-price">one-item calculator</a> to the offline reader. Checked profit, loss, target prices, invalid values, reset, search, printing and navigation across 19 pages. The sample fees are editable.</li>
+<li>Added <a href="#partner-product">product submission</a>, <a href="#partner-ship">shipping</a> and <a href="#owner-orders">owner follow-up</a> guides. Documented the proposed <a href="#technical-bot">bot</a> and <a href="#sources">platform sources</a>. Live alerts, label access, listing approval and detailed cost sharing still require follow-up.</li>
+</ul>
+<h2>15 December 2026 · Product approval</h2>
+<p>The owner chose B in <a href="#project-decisions">Q13</a>. Every new partner product requires owner approval. Updated the <a href="#owner-orders">owner guide</a>, <a href="#partner-product">partner updates</a>, <a href="#technical-bot">bot workflow</a> and <a href="#technical-checks">checks</a>. How approved products reach Shopee remains open.</p>
+<h2>15 December 2026 · Publishing and existing products</h2>
+<p>The owner chose C in <a href="#project-decisions">Q14</a>, asked to include FDEM products and requested an overview with edits. Added <a href="#owner-products">My products</a>, an own-item mode in the <a href="#partner-price">calculator</a> and the <a href="#owner-orders">publishing fallback</a>. The offline examples use sample data. Live listing access and partner edit permissions are still open.</p>
+<h2>15 December 2026 · Stop selling</h2>
+<p>The owner confirmed in <a href="#project-decisions">Q15</a> that partners can remove their own listings without approval to reduce missed deliveries. Added <strong>Stop selling</strong> to <a href="#owner-products">My products</a> and documented <a href="#partner-ship">open orders</a>, <a href="#technical-bot">fallback alerts</a> and <a href="#technical-checks">checks</a>. Relisting permissions remain open.</p>
+<h2>15 December 2026 · Holiday Mode</h2>
+<p>The owner approved <a href="#project-decisions">Q16</a>. Added a per-seller pause, owner alert preview and manual return to <a href="#owner-products">My products</a>. Updated <a href="#owner-orders">order follow-up</a>, the <a href="#technical-bot">bot design</a> and <a href="#technical-checks">checks</a>. Live alerts and Shopee changes are planned. The return policy remains open.</p>
+<h2>15 December 2026 · Returning from a break</h2>
+<p>The owner chose C in <a href="#project-decisions">Q17</a>. <a href="#owner-products">My products</a> now simulates a return reminder, a later date and confirmation to resume sales. Updated the <a href="#partner-ship">shipping guide</a>, <a href="#technical-bot">bot design</a> and <a href="#technical-checks">checks</a>. Live Telegram delivery is planned.</p>
+<h2>15 December 2026 · Shipping labels</h2>
+<p>The owner confirmed in <a href="#project-decisions">Q18</a> that partners download and print their own labels. Added an offline <a href="#partner-ship">practice PDF</a> and documented <a href="#technical-bot">retrieval from Shopee or email</a>, matching and reprints. Live retrieval and delivery still need a verified connection.</p>
+<h2>15 December 2026 · Mixed orders and collections</h2>
+<p>The owner confirmed <a href="#project-decisions">Q19</a>. Added the <a href="#owner-collection">collection planner</a>, estimates for grouped pickups, <a href="#partner-ship">partner instructions</a> and <a href="#technical-bot">fulfilment rules</a>. The owner chooses how to ship. Example fees start at zero pending an agreement.</p>
+<p><a href="#index">Return to the wiki</a></p>
+</article>
+  </main>
+</div>
+<script>
+const pages = Array.from(document.querySelectorAll('article'));
+const links = document.querySelectorAll('nav a');
+const search = document.querySelector('input[type=search]');
+const results = document.querySelector('#results');
+const matches = document.querySelector('#matches');
+const group = document.querySelector('#group');
+const sidebar = document.querySelector('#sidebar');
+const menu = document.querySelector('#menu');
+function foldProjectNotes(container) {
+  const heading = Array.from(container.children).find(node =>
+    node.tagName === 'H2' && node.textContent === 'Project notes');
+  if (!heading) return;
+  const panel = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = heading.textContent;
+  panel.append(summary);
+  heading.replaceWith(panel);
+  while (panel.nextSibling) panel.append(panel.nextSibling);
+}
+foldProjectNotes(document.querySelector('nav'));
+foldProjectNotes(document.querySelector('#index'));
+const entries = pages.map(page => {
+  const copy = page.cloneNode(true);
+  copy.querySelectorAll('script, style, [role="status"], #catalogue').forEach(node => node.remove());
+  return {
+    id: page.id,
+    title: page.querySelector('h1').textContent,
+    text: copy.textContent.replace(/\s+/g, ' ').trim()
+  };
+});
+
+function setMenu(open) {
+  sidebar.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+
+function showPage() {
+  const selected = pages.find(page => page.id === location.hash.slice(1)) || pages[0];
+  search.value = '';
+  setMenu(false);
+  results.hidden = true;
+  for (const page of pages) page.hidden = page !== selected;
+  for (const link of links) {
+    if (link.hash === '#' + selected.id) {
+      link.setAttribute('aria-current', 'page');
+      const section = link.closest('details');
+      if (section) section.open = true;
+    } else link.removeAttribute('aria-current');
+  }
+  group.textContent = selected.id === 'index' ? 'Shopee Singapore  /  SGD' : selected.dataset.group;
+  document.title = selected.querySelector('h1').textContent + ' · FDEM';
+  window.scrollTo(0, 0);
+}
+
+function findPages() {
+  const query = search.value.trim().toLowerCase();
+  if (!query) return showPage();
+  setMenu(false);
+  for (const page of pages) page.hidden = true;
+  results.hidden = false;
+  matches.replaceChildren();
+  group.textContent = 'FDEM Business wiki';
+  const terms = query.split(/\s+/);
+  for (const entry of entries) {
+    const content = entry.text.toLowerCase();
+    if (!terms.every(term => content.includes(term))) continue;
+    const pos = content.indexOf(terms[0]);
+    const end = pos + terms[0].length;
+    const link = document.createElement('a');
+    link.href = '#' + entry.id;
+    link.textContent = entry.title;
+    const line = document.createElement('span');
+    const mark = document.createElement('mark');
+    mark.textContent = entry.text.slice(pos, end);
+    line.append(pos > 45 ? '…' : '', entry.text.slice(Math.max(pos - 45, 0), pos),
+      mark, entry.text.slice(end, end + 90), end + 90 < content.length ? '…' : '');
+    link.append(line);
+    matches.append(link);
+  }
+  const count = matches.childElementCount;
+  document.querySelector('#count').textContent = count
+    ? count + (count === 1 ? ' matching page' : ' matching pages')
+    : 'No matches. Try a shorter term such as “fees” or “refund”.';
+  window.scrollTo(0, 0);
+}
+
+for (const link of document.querySelectorAll('#index li a')) {
+  const description = link.nextSibling;
+  if (description?.nodeType === Node.TEXT_NODE) description.textContent = description.textContent.replace(/^ — /, '');
+}
+menu.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+document.querySelector('#print').addEventListener('click', () => window.print());
+search.addEventListener('input', findPages);
+search.addEventListener('focus', () => setMenu(false));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && (event.target === search || sidebar.classList.contains('open'))) showPage();
+  if (event.key === 'Enter' && event.target === search && !results.hidden) {
+    matches.querySelector('a')?.click();
+  }
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  event.preventDefault();
+  if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+  showPage();
+  const title = document.querySelector('article:not([hidden]) h1');
+  title.tabIndex = -1;
+  title.focus({preventScroll:true});
+});
+window.addEventListener('popstate', showPage);
+window.addEventListener('hashchange', showPage);
+showPage();
+</script>
+</body>
+</html>

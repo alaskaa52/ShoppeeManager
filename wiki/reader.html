@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDEM Business wiki</title>
+<style>
+:root {
+  --ink:#1b3533;
+  --deep:#103d39;
+  --green:#086c5b;
+  --muted:#506560;
+  --rule:#dce4de;
+  --paper:#fcfcf9;
+  --side:278px;
+  color-scheme: light;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+button,input {font:inherit;color:inherit}
+button {cursor:pointer}
+a {color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover {color:#90401f}
+a[download] {display:inline-block;padding:10px 16px;border-radius:9px;background:var(--deep);color:white;font-weight:650;text-decoration:none}
+a[download]:hover {background:var(--green)}
+:focus-visible {outline:3px solid #d98945;outline-offset:3px}
+aside {
+  position:fixed;inset:0 auto 0 0;width:var(--side);padding:25px 18px 32px;
+  overflow:auto;background:var(--deep);color:#f8fbf9;z-index:2
+}
+.brand {display:flex;align-items:center;gap:12px;padding:2px 10px 22px;color:white;text-decoration:none;font-weight:650;font-size:19px}
+.brand:hover {color:white}
+.book {display:flex;gap:3px;transform:rotate(-6deg)}
+.book:before,.book:after {content:"";height:24px;width:12px;border-radius:3px 3px 1px 1px;background:#ffbe86;transform:skewY(10deg)}
+.book:after {background:#ffdcaf;transform:skewY(-10deg)}
+nav h2 {font:650 11px/1.3 "Segoe UI",sans-serif;color:#9dc9bc;letter-spacing:1.6px;text-transform:uppercase;margin:22px 12px 8px}
+nav a {display:block;color:#eef6f2;border-radius:7px;padding:7px 12px;font-size:14px;line-height:1.5;text-decoration:none}
+nav a:hover {background:#20514a;color:white}
+nav a[aria-current] {background:#d9f0e5;color:#113e35;font-weight:650}
+summary {cursor:pointer;font-weight:600}
+nav summary {margin:18px 12px 8px;color:#b2dbcf;font-size:14px}
+#index summary {color:var(--muted);margin:30px 0 14px}
+.frame {margin-left:var(--side)}
+header {
+  display:flex;align-items:center;gap:14px;padding:16px clamp(24px,5vw,90px);
+  border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:1
+}
+.search {display:flex;align-items:center;gap:10px;width:min(100%,480px);background:white;border:1px solid #becdc7;padding:8px 14px;border-radius:9px}
+.search:focus-within {border-color:var(--green);box-shadow:0 0 0 2px #c8e6db}
+.lens {display:block;width:14px;height:14px;border:2px solid var(--muted);border-radius:100%;position:relative;flex:none}
+.lens:after {content:"";position:absolute;background:var(--muted);width:7px;height:2px;transform:rotate(45deg);right:-6px;bottom:-3px}
+.search input {border:0;background:transparent;outline:none;min-width:0;width:100%;font-size:16px}
+button {padding:7px 13px;border-radius:8px;background:white;border:1px solid #becdc7;font-size:14px;font-weight:600}
+button:hover {background:#e8f5ed}
+#print {margin-left:auto;white-space:nowrap}
+#menu {display:none}
+main {max-width:1000px;padding:38px clamp(24px,5vw,90px) 90px;margin:0 auto;overflow-wrap:anywhere}
+#group {font-size:13px;font-weight:650;color:var(--green);letter-spacing:.5px;margin-bottom:8px}
+h1,h2 {text-wrap:balance}
+h1 {font:normal clamp(36px,4.2vw,54px)/1.12 Georgia,serif;letter-spacing:-1.5px;color:var(--deep);margin:0 0 18px}
+h2 {margin:34px 0 12px;font-size:22px;line-height:1.3;letter-spacing:-.5px}
+p {margin:0 0 16px}
+h1+p {font-size:18px;color:var(--muted)}
+ol,ul {padding-left:24px}
+li {margin:10px 0;padding-left:4px}
+li::marker {color:var(--green);font-weight:700}
+blockquote {margin:22px 0;padding:17px 20px;background:#fff3df;border-left:4px solid #db924c;border-radius:0 9px 9px 0;color:#634021}
+blockquote p {margin:0}
+code {font-size:.9em;background:#e9efea;padding:2px 4px;border-radius:3px}
+.scroll {overflow:auto;margin:14px 0 22px;border-radius:10px;border:1px solid var(--rule);background:white}
+table {width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.5;overflow-wrap:normal}
+td,th {padding:11px 15px;text-align:left;vertical-align:top}
+td {border-top:1px solid var(--rule)}
+th {background:#e6f1eb;color:#174e43;font-weight:650}
+td[style*="right"] {white-space:nowrap}
+#index ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+#index li {position:relative;font-size:15px;line-height:1.5;color:var(--muted);background:white;border:1px solid var(--rule);margin:0;padding:16px 18px;border-radius:10px}
+#index li a {display:flex;justify-content:space-between;gap:6px;text-decoration:none;font-weight:650;font-size:17px;line-height:1.35;margin-bottom:6px}
+#index li a:after {content:"→"}
+#index li a:before {content:"";position:absolute;inset:0}
+#index li:hover {border-color:#78ab99;background:#f4faf6}
+#matches a {display:block;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:650;font-size:18px}
+#matches span {display:block;font-size:15px;color:var(--muted);font-weight:400}
+mark {background:#ffdea9;color:inherit}
+@media (max-width:1000px) {
+  :root {--side:236px}
+  aside {padding:18px 10px}
+  main,header {padding-inline:28px}
+}
+@media (max-width:800px) {
+  .frame {margin:0}
+  aside {display:none;top:68px;width:100%;padding:10px 22px 30px}
+  aside.open {display:block}
+  .brand {display:none}
+  nav a {font-size:16px}
+  #menu {display:block}
+  header {padding:12px 16px;gap:9px}
+  main {padding:26px 20px 70px}
+  .search {padding:7px 11px;width:100%}
+  #index ul {grid-template-columns:1fr}
+  td,th {padding:10px}
+}
+@media (max-width:470px) {
+  #print {display:none}
+  table {font-size:14px}
+  td,th {padding:8px}
+}
+@media print {
+  aside,header,#group {display:none!important}
+  body {background:white;color:black;font-size:11pt}
+  .frame {margin:0}
+  main {padding:0}
+  h1 {font-size:26pt}
+  h2 {break-after:avoid}
+  tr,blockquote {break-inside:avoid}
+  .scroll {overflow:visible}
+}
+</style>
+</head>
+<body>
+<aside id="sidebar">
+  <a class="brand" href="#index"><span class="book" aria-hidden="true"></span>FDEM Business</a>
+  <nav aria-label="Wiki pages"><!--NAV--></nav>
+</aside>
+<div class="frame">
+  <header>
+    <button id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <label class="search"><span class="lens" aria-hidden="true"></span>
+      <input type="search" aria-label="Search the wiki" placeholder="Search the wiki" autocomplete="off">
+    </label>
+    <button id="print">Print page</button>
+  </header>
+  <main>
+    <div id="group"></div>
+    <section id="results" hidden>
+      <h1>Search results</h1>
+      <p role="status" id="count"></p>
+      <div id="matches"></div>
+    </section>
+    <!--PAGES-->
+  </main>
+</div>
+<script>
+const pages = Array.from(document.querySelectorAll('article'));
+const links = document.querySelectorAll('nav a');
+const search = document.querySelector('input[type=search]');
+const results = document.querySelector('#results');
+const matches = document.querySelector('#matches');
+const group = document.querySelector('#group');
+const sidebar = document.querySelector('#sidebar');
+const menu = document.querySelector('#menu');
+function foldProjectNotes(container) {
+  const heading = Array.from(container.children).find(node =>
+    node.tagName === 'H2' && node.textContent === 'Project notes');
+  if (!heading) return;
+  const panel = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = heading.textContent;
+  panel.append(summary);
+  heading.replaceWith(panel);
+  while (panel.nextSibling) panel.append(panel.nextSibling);
+}
+foldProjectNotes(document.querySelector('nav'));
+foldProjectNotes(document.querySelector('#index'));
+const entries = pages.map(page => {
+  const copy = page.cloneNode(true);
+  copy.querySelectorAll('script, style, [role="status"], #catalogue').forEach(node => node.remove());
+  return {
+    id: page.id,
+    title: page.querySelector('h1').textContent,
+    text: copy.textContent.replace(/\s+/g, ' ').trim()
+  };
+});
+
+function setMenu(open) {
+  sidebar.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+
+function showPage() {
+  const selected = pages.find(page => page.id === location.hash.slice(1)) || pages[0];
+  search.value = '';
+  setMenu(false);
+  results.hidden = true;
+  for (const page of pages) page.hidden = page !== selected;
+  for (const link of links) {
+    if (link.hash === '#' + selected.id) {
+      link.setAttribute('aria-current', 'page');
+      const section = link.closest('details');
+      if (section) section.open = true;
+    } else link.removeAttribute('aria-current');
+  }
+  group.textContent = selected.id === 'index' ? 'Shopee Singapore  /  SGD' : selected.dataset.group;
+  document.title = selected.querySelector('h1').textContent + ' · FDEM';
+  window.scrollTo(0, 0);
+}
+
+function findPages() {
+  const query = search.value.trim().toLowerCase();
+  if (!query) return showPage();
+  setMenu(false);
+  for (const page of pages) page.hidden = true;
+  results.hidden = false;
+  matches.replaceChildren();
+  group.textContent = 'FDEM Business wiki';
+  const terms = query.split(/\s+/);
+  for (const entry of entries) {
+    const content = entry.text.toLowerCase();
+    if (!terms.every(term => content.includes(term))) continue;
+    const pos = content.indexOf(terms[0]);
+    const end = pos + terms[0].length;
+    const link = document.createElement('a');
+    link.href = '#' + entry.id;
+    link.textContent = entry.title;
+    const line = document.createElement('span');
+    const mark = document.createElement('mark');
+    mark.textContent = entry.text.slice(pos, end);
+    line.append(pos > 45 ? '…' : '', entry.text.slice(Math.max(pos - 45, 0), pos),
+      mark, entry.text.slice(end, end + 90), end + 90 < content.length ? '…' : '');
+    link.append(line);
+    matches.append(link);
+  }
+  const count = matches.childElementCount;
+  document.querySelector('#count').textContent = count
+    ? count + (count === 1 ? ' matching page' : ' matching pages')
+    : 'No matches. Try a shorter term such as “fees” or “refund”.';
+  window.scrollTo(0, 0);
+}
+
+for (const link of document.querySelectorAll('#index li a')) {
+  const description = link.nextSibling;
+  if (description?.nodeType === Node.TEXT_NODE) description.textContent = description.textContent.replace(/^ — /, '');
+}
+menu.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+document.querySelector('#print').addEventListener('click', () => window.print());
+search.addEventListener('input', findPages);
+search.addEventListener('focus', () => setMenu(false));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && (event.target === search || sidebar.classList.contains('open'))) showPage();
+  if (event.key === 'Enter' && event.target === search && !results.hidden) {
+    matches.querySelector('a')?.click();
+  }
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  event.preventDefault();
+  if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+  showPage();
+  const title = document.querySelector('article:not([hidden]) h1');
+  title.tabIndex = -1;
+  title.focus({preventScroll:true});
+});
+window.addEventListener('popstate', showPage);
+window.addEventListener('hashchange', showPage);
+showPage();
+</script>
+</body>
+</html>

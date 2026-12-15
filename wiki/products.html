@@ -1,0 +1,359 @@
+<style>
+#catalogue {margin:24px 0}
+#catalogue button {min-height:42px}
+#catalogue .tabs {display:flex;gap:4px;background:#eaf1ec;padding:4px;border-radius:10px}
+#catalogue .tabs button {flex:1;border:0;background:transparent}
+#catalogue .tabs [aria-pressed=true],#catalogue .primary {background:var(--deep);color:white}
+#catalogue .shop-picker {display:flex;align-items:center;gap:10px;margin:14px 0}
+#catalogue select {flex:1;min-width:0;padding:8px;border:1px solid #afc3b8;border-radius:8px;background:white;font:inherit;color:inherit}
+#catalogue .holiday {display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0;padding:14px;border-radius:12px;background:#eaf3ed}
+#catalogue .holiday.active {background:#fff1dc;color:#713e14}
+#catalogue .holiday p {font-size:14px;margin:0}
+#catalogue .holiday-step {flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#catalogue .holiday-step label {flex:1;min-width:155px;margin:0}
+#catalogue .holiday-step p {flex-basis:100%;font-size:15px}
+#catalogue .holiday-step input {min-height:42px}
+#catalogue .holiday #holiday-alert {flex-basis:100%;border-top:1px solid #ecd3aa;padding-top:8px}
+#catalogue .paused {color:#914511;font-weight:600}
+#catalogue .toolbar {display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0}
+#catalogue input, #catalogue textarea {background:white;border:1px solid #afc3b8;padding:9px 10px;border-radius:8px;width:100%;min-width:0;font:16px "Segoe UI",sans-serif;color:inherit}
+#catalogue .toolbar button {white-space:nowrap}
+#catalogue .row {display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:14px;padding:15px;background:white;border:1px solid var(--rule);border-radius:12px;margin:10px 0}
+#catalogue .photo {display:grid;place-items:center;width:62px;height:66px;background:#eef2ec;border-radius:10px;font-size:30px}
+#catalogue img {width:100%;height:100%;object-fit:cover;border-radius:inherit;min-height:0}
+#catalogue .identity {font-size:14px;color:var(--muted)}
+#catalogue .item-title {font-weight:650;font-size:17px}
+#catalogue .product-info {display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:14px}
+#catalogue .stock {color:#12684d}
+#catalogue .empty {color:#a44415}
+#catalogue .item-actions {display:flex;gap:8px;align-items:center}
+#catalogue .stop-selling {color:#893918;border-color:#e5bfab;background:#fff8f4}
+#catalogue .order-due {display:block;margin-top:4px;font-size:14px;font-weight:600;color:#82350f}
+#catalogue footer {display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+#catalogue footer button {background:transparent;padding:0;color:var(--green);border:none;text-decoration:underline}
+#catalogue dialog {width:min(480px,94vw);max-height:90dvh;color:var(--ink);padding:22px;border:1px solid var(--rule);border-radius:14px;overflow:auto}
+#catalogue dialog::backdrop {background:#062f2a85}
+#catalogue h2 {margin:0 0 15px}
+#catalogue label {display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0;margin:10px 0}
+#catalogue .pair {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#catalogue .pair label {margin:0}
+#catalogue .controls {display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+#catalogue details {margin-top:12px;font-size:15px}
+#catalogue small {display:block;color:var(--muted);margin:12px 0}
+#catalogue [role=status] {font-size:14px;color:var(--green)}
+#catalogue [role=alert] {color:#983800;font-size:14px}
+@media(max-width:550px) {
+  #catalogue .row {grid-template-columns:42px 1fr auto;gap:9px;padding:12px}
+  #catalogue .item-actions {grid-column:1/-1}
+  #catalogue .item-actions button {flex:1}
+  #catalogue .holiday button {width:100%}
+  #catalogue .item-details {grid-column:2/-1}
+  #catalogue .photo {height:48px;width:42px;font-size:23px}
+  #catalogue button {padding-inline:10px}
+  #catalogue .item-title {font-size:16px}
+  #catalogue .product-info {gap:2px 8px}
+}
+@media print {
+  #catalogue button,#catalogue .toolbar {display:none}
+  #catalogue .row {break-inside:avoid}
+}
+</style>
+<section id="catalogue" aria-label="Sample product list">
+  <div class="tabs" role="group" aria-label="Product owner">
+    <button id="my-items" aria-pressed="true">My items</button>
+    <button id="partner-items" aria-pressed="false">Partner items</button>
+  </div>
+  <label class="shop-picker" hidden>Partner <select id="shop-select"></select></label>
+  <div class="holiday">
+    <div>
+      <strong id="holiday-title"></strong>
+      <p id="holiday-help"></p>
+    </div>
+    <button id="holiday-toggle" class="primary" aria-describedby="holiday-title holiday-help">Start Holiday Mode</button>
+    <form id="schedule-return" class="holiday-step" hidden>
+      <label><span id="date-label">Return date (Singapore)</span>
+        <input type="date" id="return-date" required max="9999-12-31">
+      </label>
+      <button class="primary" type="submit">Set reminder</button>
+      <button id="cancel-date" type="button" hidden>Cancel</button>
+    </form>
+    <div id="return-scheduled" class="holiday-step" hidden>
+      <p id="schedule-summary" role="status"></p>
+      <button id="preview-reminder" class="primary">Preview reminder</button>
+      <button id="change-date">Change date</button>
+    </div>
+    <div id="return-reminder" class="holiday-step" hidden>
+      <p id="return-question" role="status"></p>
+      <button id="resume-sales" class="primary">Resume Sales</button>
+      <button id="extend-holiday">Extend Holiday</button>
+    </div>
+    <p id="holiday-alert" role="status" hidden></p>
+  </div>
+  <div class="toolbar">
+    <input type="search" id="find-item" placeholder="Find a product" aria-label="Find a product">
+    <button class="primary" id="new-item">+ Add item</button>
+  </div>
+  <div role="status" id="item-message"></div>
+  <div id="item-rows"></div>
+  <footer><span id="item-count"></span><button id="reset-items">Reset examples</button></footer>
+  <dialog aria-labelledby="product-heading">
+    <form id="edit-item" autocomplete="off">
+      <h2 id="product-heading">Edit item</h2>
+      <label>Product name and colour<input name="title" required maxlength="80" pattern=".*\S.*"></label>
+      <div class="pair">
+        <label>Price (S$)<input name="price" type="number" inputmode="decimal" min="0.01" max="999999.99" step="0.01" required></label>
+        <label>Stock<input name="stock" type="number" inputmode="numeric" min="0" max="999999" step="1" required></label>
+      </div>
+      <label>Photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <div role="alert" id="photo-error"></div>
+      <details>
+        <summary>Description and packing details</summary>
+        <label>Description<textarea rows="2" name="description" maxlength="1000"></textarea></label>
+        <div class="pair">
+          <label>Weight (g)<input name="weight" type="number" min="1" max="999999" inputmode="numeric"></label>
+          <label>Days to pack<input name="days" type="number" min="0" max="365" inputmode="numeric"></label>
+        </div>
+        <label>Parcel size in cm<input name="size" maxlength="50" placeholder="Length × width × height"></label>
+      </details>
+      <small>This practice edit stays in the guide.</small>
+      <div class="controls"><button type="button" id="cancel-item">Cancel</button><button type="submit" class="primary">Save example</button></div>
+    </form>
+  </dialog>
+</section>
+<script>
+(() => {
+  const catalogue = document.getElementById('catalogue');
+  const find = selector => catalogue.querySelector(selector);
+  const editor = find('dialog');
+  const form = find('#edit-item');
+  const filter = find('#find-item');
+  const message = find('#item-message');
+  const samples = [
+    {title:'Blue mug', price:20, stock:12, icon:'☕', weight:460, days:1, size:'15 × 12 × 14', description:'Blue ceramic mug'},
+    {title:'Red mug', price:22, stock:0, icon:'☕', weight:460, days:1, size:'15 × 12 × 14'},
+    {title:'Linen notebook', price:16, stock:5, icon:'📓', weight:240, days:2, size:'22 × 16 × 3', draft:true},
+    {title:'Blue canvas tote', price:40, stock:8, icon:'👜', partner:'Example Shop', weight:350, days:1, size:'30 × 24 × 4', openOrder:'T42 · 2 totes to ship'},
+    {title:'Pencil case', price:12, stock:6, icon:'✏️', partner:'Example Shop', weight:110, days:1, size:'22 × 9 × 3'},
+    {title:'Sketch pad', price:14, stock:9, icon:'📒', partner:'Paper Studio', weight:260, days:1, size:'25 × 19 × 2'}
+  ];
+  const shopSelect = find('#shop-select');
+  for (const shop of new Set(samples.map(item => item.partner).filter(Boolean))) {
+    shopSelect.add(new Option(shop, shop));
+  }
+  const holidays = new Map();
+  const dateInput = find('#return-date');
+  const singaporeDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Singapore'});
+  const readableDate = new Intl.DateTimeFormat('en-SG', {dateStyle:'long', timeZone:'UTC'});
+  const selectedShop = () => partners ? shopSelect.value : 'FDEM';
+  let items = structuredClone(samples);
+  let partners = false;
+  let current = null;
+
+  function part(parent, tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  function showReturnOptions(holiday) {
+    const editing = holiday && (!holiday.date || holiday.editing);
+    find('#schedule-return').hidden = !editing;
+    find('#return-scheduled').hidden = !holiday || editing || holiday.reminded;
+    find('#return-reminder').hidden = !holiday || editing || !holiday.reminded;
+    if (!holiday) return;
+
+    if (editing) {
+      const today = singaporeDate.format(new Date());
+      const extending = holiday.reminded;
+      dateInput.min = today;
+      if (extending && holiday.date >= today) {
+        const nextDay = new Date(holiday.date + 'T00:00:00Z');
+        nextDay.setUTCDate(nextDay.getUTCDate() + 1);
+        dateInput.min = nextDay.toISOString().slice(0, 10);
+      }
+      dateInput.value = holiday.pendingDate || '';
+      find('#date-label').textContent = extending ? 'Later return date (Singapore)' : 'Return date (Singapore)';
+      find('#cancel-date').hidden = !holiday.date;
+      return;
+    }
+    const date = readableDate.format(new Date(holiday.date + 'T00:00:00Z'));
+    find('#schedule-summary').textContent = 'Return reminder · ' + date + ' (Singapore)';
+    find('#return-question').textContent = 'Reminder preview · ' + date + ' — Ready to pack and ship new orders?';
+  }
+
+  function showHoliday(shop, shopItems) {
+    const paused = holidays.has(shop);
+    const openOrders = shopItems.filter(item => item.openOrder).length;
+    find('.holiday').classList.toggle('active', paused);
+    find('#holiday-title').textContent = shop + (paused ? ' · Holiday Mode on' : ' · Holiday Mode off');
+    find('#holiday-help').textContent = paused
+      ? 'Sales stay paused until you tap Resume Sales.'
+      : 'Pause all listings for this shop only.';
+    find('#holiday-toggle').hidden = paused;
+    showReturnOptions(holidays.get(shop));
+    const alert = find('#holiday-alert');
+    alert.hidden = !paused;
+    let due = 'No open orders.';
+    if (openOrders === 1) due = '1 order still needs shipping.';
+    if (openOrders > 1) due = openOrders + ' orders still need shipping.';
+    alert.textContent = 'Owner alert preview · ' + shop + ' paused sales. ' + due;
+  }
+
+  function draw() {
+    const rows = find('#item-rows');
+    rows.replaceChildren();
+    const shop = selectedShop();
+    const shopItems = items.filter(item => (item.partner || 'FDEM') === shop);
+    showHoliday(shop, shopItems);
+    const query = filter.value.trim().toLowerCase();
+    const visible = shopItems.filter(item => (item.title + ' ' + shop).toLowerCase().includes(query));
+    for (const item of visible) {
+      const row = part(rows, 'div', 'row', '');
+      const thumb = part(row, 'div', 'photo', item.photo ? '' : item.icon);
+      thumb.setAttribute('aria-hidden','true');
+      if (item.photo) part(thumb, 'img', '', '').src = item.photo;
+      const details = part(row, 'div', 'item-details', '');
+      part(details, 'div', 'item-title', item.title);
+      let status = holidays.has(shop) ? 'Paused' : 'Listed';
+      if (!item.stock) status = 'Out of stock';
+      if (item.draft) status = 'Draft';
+      if (item.removed) status = 'Off sale';
+      const identity = part(details, 'div', 'identity', shop + ' · ' + status);
+      identity.classList.toggle('paused', status === 'Paused');
+      const info = part(details, 'div', 'product-info', '');
+      part(info, 'strong', '', 'S$' + item.price.toFixed(2));
+      part(info, 'span', item.stock ? 'stock' : 'empty', item.stock ? item.stock + ' in stock' : 'Sold out');
+      if (item.openOrder) {
+        const order = part(details, 'a', 'order-due', item.openOrder);
+        order.href = '#partner-ship';
+      }
+      const actions = part(row, 'div', 'item-actions', '');
+      const edit = part(actions, 'button', '', 'Edit');
+      edit.setAttribute('aria-label', 'Edit ' + item.title);
+      edit.addEventListener('click', () => openEditor(item));
+      if (!item.draft && !item.removed) {
+        const stop = part(actions, 'button', 'stop-selling', 'Stop selling');
+        stop.setAttribute('aria-label', 'Stop selling ' + item.title);
+        stop.addEventListener('click', () => {
+          item.removed = true;
+          draw();
+          message.textContent = item.title + ' is off sale in this example.' +
+            (item.openOrder ? ' Check the open order below. If you can’t ship, tap I need help in the planned bot.' : '');
+          message.scrollIntoView({block:'nearest'});
+        });
+      }
+    }
+    if (!visible.length) rows.textContent = 'No matching products. Try another name.';
+    find('#item-count').textContent = visible.length + (visible.length === 1 ? ' item' : ' items');
+  }
+
+  function showGroup(showPartners) {
+    partners = showPartners;
+    find('#my-items').setAttribute('aria-pressed', String(!partners));
+    find('#partner-items').setAttribute('aria-pressed', String(partners));
+    find('.shop-picker').hidden = !partners;
+    find('#new-item').hidden = partners;
+    filter.value = '';
+    message.textContent = '';
+    draw();
+  }
+
+  function openEditor(item) {
+    current = item;
+    form.reset();
+    find('#product-heading').textContent = item ? 'Edit item' : 'Add my item';
+    find('#photo-error').textContent = '';
+    find('details').open = false;
+    for (const key of ['title','price','stock','description','weight','days','size']) {
+      form.elements.namedItem(key).value = item?.[key] ?? '';
+    }
+    editor.showModal();
+  }
+
+  form.addEventListener('invalid', event => {
+    const extra = event.target.closest('details');
+    if (extra) extra.open = true;
+  }, true);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const item = current || {draft:true, icon:'📦'};
+    const file = data.get('photo');
+    if (file.size) {
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+        find('#photo-error').textContent = 'Choose a JPG, PNG or WebP photo up to 10 MB.';
+        return;
+      }
+      if (item.photo) URL.revokeObjectURL(item.photo);
+      item.photo = URL.createObjectURL(file);
+    }
+    for (const key of ['title','description','weight','days','size']) item[key] = data.get(key).trim();
+    item.price = Number(data.get('price'));
+    item.stock = Number(data.get('stock'));
+    if (!current) items.unshift(item);
+    editor.close();
+    filter.value = '';
+    draw();
+    message.textContent = 'Saved in this example · ' + item.title;
+  });
+
+  filter.addEventListener('input', () => { message.textContent = ''; draw(); });
+  find('#cancel-item').addEventListener('click', () => editor.close());
+  find('#new-item').addEventListener('click', () => openEditor(null));
+  shopSelect.addEventListener('change', () => showGroup(true));
+  find('#holiday-toggle').addEventListener('click', () => {
+    const shop = selectedShop();
+    if (holidays.has(shop)) return;
+    holidays.set(shop, {date:'', reminded:false});
+    filter.value = '';
+    message.textContent = '';
+    draw();
+  });
+  dateInput.addEventListener('input', () => {
+    holidays.get(selectedShop()).pendingDate = dateInput.value;
+  });
+  find('#schedule-return').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!dateInput.reportValidity()) return;
+    const holiday = {date:dateInput.value, reminded:false};
+    holidays.set(selectedShop(), holiday);
+    showReturnOptions(holiday);
+  });
+  find('#preview-reminder').addEventListener('click', () => {
+    const holiday = holidays.get(selectedShop());
+    holiday.reminded = true;
+    showReturnOptions(holiday);
+  });
+  function editReturnDate(editing) {
+    const holiday = holidays.get(selectedShop());
+    holiday.editing = editing;
+    holiday.pendingDate = holiday.reminded ? '' : holiday.date;
+    showReturnOptions(holiday);
+  }
+  find('#change-date').addEventListener('click', () => editReturnDate(true));
+  find('#extend-holiday').addEventListener('click', () => editReturnDate(true));
+  find('#cancel-date').addEventListener('click', () => editReturnDate(false));
+  find('#resume-sales').addEventListener('click', () => {
+    const shop = selectedShop();
+    const holiday = holidays.get(shop);
+    if (!holiday?.reminded || holiday.editing) return;
+    holidays.delete(shop);
+    filter.value = '';
+    message.textContent = shop + ' ended Holiday Mode in this example.';
+    draw();
+  });
+  find('#my-items').addEventListener('click', () => showGroup(false));
+  find('#partner-items').addEventListener('click', () => showGroup(true));
+  find('#reset-items').addEventListener('click', () => {
+    for (const item of items) if (item.photo) URL.revokeObjectURL(item.photo);
+    items = structuredClone(samples);
+    holidays.clear();
+    shopSelect.selectedIndex = 0;
+    showGroup(false);
+  });
+  window.addEventListener('popstate', () => editor.close());
+  draw();
+})();
+</script>
